@@ -1,0 +1,69 @@
+
+> temp_project@0.1.0 lint
+> eslint
+
+
+C:\Users\vinic\code\portfolio-taylor-2\app\account\orders\page.tsx
+  61:45  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\dashboard\page.tsx
+  79:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\gallery\page.tsx
+  143:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\hero\page.tsx
+   66:22  warning  'error' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  124:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  173:45  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\orders\page.tsx
+  35:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\products\page.tsx
+  144:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  166:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\gallery\[id]\route.ts
+  22:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+  35:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\gallery\route.ts
+  13:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+  36:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\hero\route.ts
+  11:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\products\[id]\route.ts
+  19:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+  64:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\products\route.ts
+  13:13  error    'where' is never reassigned. Use 'const' instead  prefer-const
+  13:20  error    Unexpected any. Specify a different type          @typescript-eslint/no-explicit-any
+  32:14  warning  '_' is defined but never used                     @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\login\page.tsx
+  35:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\nitro-repack\page.tsx
+    6:10  warning  'toast' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+    9:10  warning  'INITIAL_PRODUCTS' is defined but never used                                                                                                                                                                                                                                             @typescript-eslint/no-unused-vars
+   95:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  158:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  182:12  warning  'isLoading' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\nitro-repack\product\[id]\page.tsx
+  103:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\page.tsx
+   62:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  149:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\register\page.tsx
+  43:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+Ô£û 29 problems (2 errors, 27 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

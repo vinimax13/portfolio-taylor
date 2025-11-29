@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(mkdir:*)",
+      "Bash(npx prisma init:*)",
+      "Bash(npx prisma migrate dev:*)",
+      "Bash(npx prisma migrate:*)",
+      "Bash(npx prisma db push)",
+      "Bash(npx prisma generate:*)",
+      "Bash(pgrep:*)",
+      "Bash(tasklist:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(nul)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout /t 10 /nobreak)",
+      "Bash(netstat:*)",
+      "Bash(timeout /t 5 /nobreak)",
+      "Bash(timeout /t 2 /nobreak)",
+      "Bash(rd /s /q .next 2)",
+      "Bash(node test-cloudinary.js:*)",
+      "Bash(del test-cloudinary.js 2)",
+      "Bash(npm run lint)",
+      "Bash(npm run build:*)",
+      "Bash(if [ -d \".next\" ])",
+      "Bash([ -f \".next/BUILD_ID\" ])",
+      "Bash(else echo \"Build may have failed\")",
+      "Bash(fi)",
+      "Bash(else echo \"❌ Build may have failed\")",
+      "Bash(if [ -f \".next/BUILD_ID\" ])"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

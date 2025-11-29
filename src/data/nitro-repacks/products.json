@@ -1,0 +1,129 @@
+[
+  {
+    "id": "tee-worldwide",
+    "name": "Worldwide Tee – Black",
+    "description": "Camiseta oversized com estampa exclusiva e malha premium.",
+    "price": 149,
+    "tag": "New",
+    "image": "/images/streetwear/tee-worldwide.jpg",
+    "images": [
+      "/images/streetwear/tee-worldwide.jpg"
+    ],
+    "category": "Apparel",
+    "variants": [
+      { "sku": "TEE-WORLD-BLK-P", "size": "P", "color": "Black", "stock": 8 },
+      { "sku": "TEE-WORLD-BLK-M", "size": "M", "color": "Black", "stock": 4 },
+      { "sku": "TEE-WORLD-BLK-G", "size": "G", "color": "Black", "stock": 0 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tee-open-mind",
+    "name": "Open Your Mind Tee – Washed Black",
+    "description": "Camiseta garment dyed com acabamento vintage e print frontal.",
+    "price": 159,
+    "image": "/images/streetwear/tee-open-mind.jpg",
+    "images": [
+      "/images/streetwear/tee-open-mind.jpg"
+    ],
+    "category": "Apparel",
+    "variants": [
+      { "sku": "TEE-OPEN-BLK-P", "size": "P", "color": "Black", "stock": 12 },
+      { "sku": "TEE-OPEN-BLK-M", "size": "M", "color": "Black", "stock": 6 },
+      { "sku": "TEE-OPEN-BLK-G", "size": "G", "color": "Black", "stock": 1 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "tee-batman",
+    "name": "Batman Tee – Black",
+    "description": "Drop licenciado com aplicação em silk e modelagem relaxed.",
+    "price": 139,
+    "image": "/images/streetwear/tee-batman.jpg",
+    "images": [
+      "/images/streetwear/tee-batman.jpg"
+    ],
+    "category": "Apparel",
+    "variants": [
+      { "sku": "TEE-BAT-BLK-P", "size": "P", "color": "Black", "stock": 2 },
+      { "sku": "TEE-BAT-BLK-M", "size": "M", "color": "Black", "stock": 0 },
+      { "sku": "TEE-BAT-BLK-G", "size": "G", "color": "Black", "stock": 5 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "adidas-grey-gum",
+    "name": "Adidas Sneaker – Grey/Gum",
+    "description": "Sneaker clássico com sola gum, conforto e design minimalista.",
+    "price": 699,
+    "image": "/images/streetwear/adidas-grey-gum.jpg",
+    "images": [
+      "/images/streetwear/adidas-grey-gum.jpg"
+    ],
+    "category": "Sneakers",
+    "variants": [
+      { "sku": "ADI-GREY-39", "size": "39", "color": "Grey/Gum", "stock": 1 },
+      { "sku": "ADI-GREY-40", "size": "40", "color": "Grey/Gum", "stock": 7 },
+      { "sku": "ADI-GREY-41", "size": "41", "color": "Grey/Gum", "stock": 0 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "vans-old-skool",
+    "name": "Vans Old Skool – Black/White",
+    "description": "Clássico da Vans com lateral em suede e listras emblemáticas.",
+    "price": 459,
+    "image": "/images/streetwear/vans-old-skool.jpg",
+    "images": [
+      "/images/streetwear/vans-old-skool.jpg"
+    ],
+    "category": "Sneakers",
+    "variants": [
+      { "sku": "VANS-OLD-39", "size": "39", "color": "Black/White", "stock": 3 },
+      { "sku": "VANS-OLD-40", "size": "40", "color": "Black/White", "stock": 2 },
+      { "sku": "VANS-OLD-41", "size": "41", "color": "Black/White", "stock": 0 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "nb-480-bw",
+    "name": "New Balance 480 – Black/White",
+    "description": "Leather sneaker inspirado nos modelos de quadra dos anos 80.",
+    "price": 579,
+    "image": "/images/streetwear/nb-480-bw.jpg",
+    "images": [
+      "/images/streetwear/nb-480-bw.jpg"
+    ],
+    "category": "Sneakers",
+    "variants": [
+      { "sku": "NB-480-BW-39", "size": "39", "color": "Black/White", "stock": 4 },
+      { "sku": "NB-480-BW-40", "size": "40", "color": "Black/White", "stock": 4 },
+      { "sku": "NB-480-BW-41", "size": "41", "color": "Black/White", "stock": 2 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "nb-480-br",
+    "name": "New Balance 480 – Brown/White",
+    "description": "Versão earthy do clássico NB com solado durável e conforto.",
+    "price": 579,
+    "image": "/images/streetwear/nb-480-br.jpg",
+    "images": [
+      "/images/streetwear/nb-480-br.jpg"
+    ],
+    "category": "Sneakers",
+    "variants": [
+      { "sku": "NB-480-BR-39", "size": "39", "color": "Brown/White", "stock": 0 },
+      { "sku": "NB-480-BR-40", "size": "40", "color": "Brown/White", "stock": 3 },
+      { "sku": "NB-480-BR-41", "size": "41", "color": "Brown/White", "stock": 5 }
+    ],
+    "status": "Ativo",
+    "createdAt": "2024-01-01T00:00:00.000Z"
+  }
+]

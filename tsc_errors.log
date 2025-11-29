@@ -1,0 +1,21 @@
+app/account/orders/page.tsx(59,60): error TS7006: Parameter 'item' implicitly has an 'any' type.
+app/account/orders/page.tsx(59,66): error TS7006: Parameter 'idx' implicitly has an 'any' type.
+app/admin/orders/page.tsx(6,42): error TS2305: Module '"../../data"' has no exported member 'Order'.
+app/admin/orders/page.tsx(32,50): error TS7006: Parameter 'item' implicitly has an 'any' type.
+app/admin/orders/page.tsx(32,56): error TS7006: Parameter 'index' implicitly has an 'any' type.
+app/admin/products/page.tsx(84,34): error TS2339: Property 'isAvailable' does not exist on type 'Product'.
+app/admin/products/page.tsx(164,192): error TS2339: Property 'isAvailable' does not exist on type 'Product'.
+app/admin/products/page.tsx(167,43): error TS2339: Property 'isAvailable' does not exist on type 'Product'.
+app/data.ts(4,5): error TS2300: Duplicate identifier 'name'.
+app/data.ts(8,5): error TS2300: Duplicate identifier 'category'.
+app/data.ts(14,5): error TS2300: Duplicate identifier 'name'.
+app/data.ts(16,5): error TS2300: Duplicate identifier 'category'.
+app/data.ts(21,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(32,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(43,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(54,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(65,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(76,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(87,5): error TS2739: Type '{ id: string; name: string; price: number; image: string; category: string; subCategory: string; brand: string; sizes: string[]; colors: string[]; }' is missing the following properties from type 'Product': amount, date
+app/data.ts(133,30): error TS2304: Cannot find name 'Order'.
+app/data.ts(163,32): error TS2304: Cannot find name 'Expense'.

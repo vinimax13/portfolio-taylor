@@ -1,0 +1,111 @@
+
+> temp_project@0.1.0 lint
+> eslint
+
+
+C:\Users\vinic\code\portfolio-taylor-2\app\account\orders\page.tsx
+  61:45  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\UserProfile.tsx
+  3:10  warning  'useEffect' is defined but never used  @typescript-eslint/no-unused-vars
+  3:21  warning  'useState' is defined but never used   @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\components\AdminSidebar.tsx
+   8:5  warning  'Package' is defined but never used         @typescript-eslint/no-unused-vars
+  23:5  warning  'SidebarTrigger' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\dashboard\page.tsx
+  79:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\gallery\page.tsx
+  143:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\hero\page.tsx
+   66:22  warning  'error' is defined but never used                                                                                                                                                                                                                                                        @typescript-eslint/no-unused-vars
+  124:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  173:45  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\layout.tsx
+  4:27  warning  'SidebarTrigger' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\orders\page.tsx
+  35:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\admin\products\page.tsx
+  57:37  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  74:29  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\gallery\[id]\route.ts
+  22:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  35:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\gallery\route.ts
+  13:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+  36:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\api\hero\route.ts
+  11:14  warning  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\login\page.tsx
+   5:10  warning  'motion' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  36:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\nitro-repack\page.tsx
+    5:34  warning  'ShoppingBag' is defined but never used                                                                                                                                                                                                                                                  @typescript-eslint/no-unused-vars
+    7:8   warning  'Link' is defined but never used                                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   96:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  159:41  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  185:11  warning  'addToCart' is assigned a value but never used                                                                                                                                                                                                                                           @typescript-eslint/no-unused-vars
+
+C:\Users\vinic\code\portfolio-taylor-2\app\nitro-repack\product\[id]\page.tsx
+   6:60  warning  'Share2' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    @typescript-eslint/no-unused-vars
+  19:12  warning  'isCartOpen' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  26:13  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\vinic\code\portfolio-taylor-2\app\nitro-repack\product\[id]\page.tsx:26:13
+  24 |         const found = INITIAL_PRODUCTS.find(p => p.id === id);
+  25 |         if (found) {
+> 26 |             setProduct(found);
+     |             ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  27 |             // Default selections if available (mock data might not have them yet, so we handle gracefully)
+  28 |             if (found.sizes && found.sizes.length > 0) setSelectedSize(found.sizes[0]);
+  29 |             if (found.colors && found.colors.length > 0) setSelectedColor(found.colors[0]);  react-hooks/set-state-in-effect
+  80:25  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\page.tsx
+    7:10  warning  'INITIAL_MODEL_IMAGES' is defined but never used                                                                                                                                                                                                                                         @typescript-eslint/no-unused-vars
+   62:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+  149:33  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\app\register\page.tsx
+   5:10  warning  'motion' is defined but never used                                                                                                                                                                                                                                                       @typescript-eslint/no-unused-vars
+  44:17  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Users\vinic\code\portfolio-taylor-2\components\ui\dropdown-menu.tsx
+  20:54  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  28:17  error    Error: This value cannot be modified
+
+Modifying a value returned from 'useContext()' is not allowed..
+
+C:\Users\vinic\code\portfolio-taylor-2\components\ui\dropdown-menu.tsx:28:17
+  26 |             ...child.props,
+  27 |             ref: (el: HTMLElement | null) => {
+> 28 |                 ctx.triggerRef.current = el
+     |                 ^^^^^^^^^^^^^^ `ctx` cannot be modified
+  29 |                 if (typeof (child as any).ref === 'function') {
+  30 |                     (child as any).ref(el)
+  31 |                 }  react-hooks/immutability
+  29:38  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  30:31  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  37:43  error    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          @typescript-eslint/no-explicit-any
+  54:8   warning  React Hook React.useEffect has a missing dependency: 'ctx.triggerRef'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+  65:8   warning  React Hook React.useEffect has a missing dependency: 'ctx'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                      react-hooks/exhaustive-deps
+
+Ô£û 42 problems (6 errors, 36 warnings)
+

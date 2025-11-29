@@ -1,0 +1,146 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import HeroSection from "@/components/HeroSection";
+import GallerySection from "@/components/GallerySection";
+import MagneticButton from "@/components/gsap/MagneticButton";
+
+const modelName = "TAYLOR S.";
+
+const heroGallery = [
+  "/images/image-3.jpg",
+  "/images/image-2.jpg",
+  "/images/image-1.jpg",
+  "/images/image-4.jpg",
+  "/images/image-5.jpg",
+  "/images/image-6.jpg",
+  "/images/image-7.jpg",
+  "/images/image-8.jpg",
+  "/images/image-9.jpg",
+  "/images/image-10.jpg",
+  "/images/image-11.jpg",
+];
+
+const modelStats = [
+  { label: "Hair Color", value: "Blonde" },
+  { label: "Eyes", value: "Blue" },
+  { label: "Height", value: "188" },
+  { label: "Shoe Size", value: "42" },
+  { label: "Bust / Waist / Hips", value: "94 - 73 - 93" },
+];
+
+type GalleryImage = {
+  src: string;
+  title?: string;
+  subtitle?: string;
+  orientation?: "portrait" | "landscape" | "square";
+};
+
+const galleryImages: GalleryImage[] = [
+  {
+    src: "/images/image-1.jpg",
+    title: "Vogue Editorial",
+    subtitle: "Paris, 2024",
+    orientation: "portrait",
+  },
+  {
+    src: "/images/image-7.jpg",
+    title: "Campaign Shoot",
+    subtitle: "Milan Atelier",
+    orientation: "landscape",
+  },
+  {
+    src: "/images/image-8.jpg",
+    title: "Runway Recall",
+    subtitle: "London Fashion Week",
+    orientation: "portrait",
+  },
+  {
+    src: "/images/image-2.jpg",
+    title: "Studio Session",
+    subtitle: "Berlin, 2023",
+    orientation: "portrait",
+  },
+  {
+    src: "/images/image-3.jpg",
+    title: "Beauty Close-up",
+    subtitle: "Editorial Series",
+    orientation: "portrait",
+  },
+  {
+    src: "/images/image-4.jpg",
+    title: "Glamour Iceland",
+    subtitle: "By Davi Magg, 2016",
+    orientation: "portrait",
+  },
+  {
+    src: "/images/image-5.jpg",
+    title: "Harper's Bazaar",
+    subtitle: "Bangkok, 2015",
+    orientation: "portrait",
+  },
+  {
+    src: "/images/image-6.jpg",
+    title: "Slim Magazine",
+    subtitle: "Sao Paulo, 2017",
+    orientation: "landscape",
+  },
+  {
+    src: "/images/image-10.jpg",
+    title: "Backstage",
+    subtitle: "Jean Couture, 2019",
+    orientation: "portrait",
+  },
+];
+
+export default function Page() {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const stickyOpacity = useTransform(
+    heroScroll,
+    [0.25, 0.45, 0.75],
+    [0, 1, 1],
+  );
+  const stickyY = useTransform(heroScroll, [0.25, 0.45], ["-48px", "0px"]);
+
+  return (
+    <main className="relative flex min-h-screen flex-col bg-black">
+      <motion.div
+        className="pointer-events-none fixed left-1/2 top-8 z-50 -translate-x-1/2 text-center uppercase"
+        style={{ opacity: stickyOpacity, y: stickyY }}
+      >
+        <span className="block text-[0.6rem] tracking-[0.6em] text-zinc-500 md:text-xs">
+          Sirene Agency
+        </span>
+        <span className="block font-heading text-2xl font-normal tracking-[0.4em] text-white md:text-4xl">
+          {modelName}
+        </span>
+      </motion.div>
+
+      <MagneticButton
+        href="/nitro-repacks"
+        className="fixed bottom-8 right-8 z-50 rounded-full border-2 border-white bg-black px-8 py-4 text-sm font-bold uppercase tracking-[0.25em] text-white shadow-[0_0_20px_rgba(255,255,255,0.3)] transition-all duration-300 hover:bg-white hover:text-black hover:shadow-[0_0_30px_rgba(255,255,255,0.5)]"
+        strength={0.3}
+      >
+        NITRO REPACKS
+      </MagneticButton>
+
+      <HeroSection
+        ref={heroRef}
+        scrollProgress={heroScroll}
+        name={modelName}
+        headline="Editorial presence, runway discipline, timeless elegance."
+        description="Paris ready-to-wear, Milan couture, and bespoke campaigns captured across London, Berlin, and Sao Paulo."
+        stats={modelStats}
+        gallery={heroGallery}
+      />
+
+      <GallerySection images={galleryImages} />
+    </main>
+  );
+}

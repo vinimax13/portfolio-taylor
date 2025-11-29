@@ -1,0 +1,199 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Plus, Trash2, Upload } from 'lucide-react';
+import { Product, formatCurrency } from '../../data';
+
+export default function AdminProductsPage() {
+    const [products, setProducts] = useState<Product[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isFormOpen, setIsFormOpen] = useState(false);
+    const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+
+    const [formData, setFormData] = useState({
+        name: '',
+        price: '',
+        category: 'Apparel',
+        subCategory: '',
+        image: '',
+        isAvailable: true
+    });
+
+    const fetchProducts = async () => {
+        try {
+            const res = await fetch('/api/products');
+            const data = await res.json();
+            if (Array.isArray(data)) {
+                setProducts(data);
+            }
+        } catch (error) {
+            console.error("Failed to fetch products", error);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchProducts();
+    }, []);
+
+    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setFormData({ ...formData, image: reader.result as string });
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const handleSubmit = async () => {
+        if (!formData.name || !formData.price) return;
+
+        try {
+            const url = editingProduct ? `/api/products/${editingProduct.id}` : '/api/products';
+            const method = editingProduct ? 'PUT' : 'POST';
+
+            const res = await fetch(url, {
+                method,
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+
+            if (res.ok) {
+                fetchProducts();
+                setIsFormOpen(false);
+                setEditingProduct(null);
+                setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true });
+            }
+        } catch (error) {
+            console.error("Failed to save product", error);
+        }
+    };
+
+    const handleEdit = (product: Product) => {
+        setEditingProduct(product);
+        setFormData({
+            name: product.name,
+            price: product.price.toString(),
+            category: product.category,
+            subCategory: product.subCategory || '',
+            image: product.image,
+            isAvailable: product.isAvailable ?? true
+        });
+        setIsFormOpen(true);
+    };
+
+    const handleDelete = async (id: string) => {
+        if (!confirm('Tem certeza que deseja excluir este produto?')) return;
+        try {
+            const res = await fetch(`/api/products/${id}`, { method: 'DELETE' });
+            if (res.ok) {
+                fetchProducts();
+            }
+        } catch (error) {
+            console.error("Failed to delete product", error);
+        }
+    };
+
+    return (
+        <div className="space-y-6">
+            <div className="flex justify-between items-center">
+                <h2 className="text-3xl font-black italic tracking-tighter text-slate-900">GERENCIAR PRODUTOS</h2>
+                <button
+                    onClick={() => {
+                        setEditingProduct(null);
+                        setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true });
+                        setIsFormOpen(!isFormOpen);
+                    }}
+                    className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-4 py-2 rounded flex items-center gap-2 font-bold uppercase tracking-widest text-xs shadow-sm"
+                >
+                    <Plus className="w-4 h-4" /> Novo Produto
+                </button>
+            </div>
+
+            <AnimatePresence>
+                {isFormOpen && (
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-4">
+                                <input placeholder="Nome do Produto" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
+                                <div className="flex gap-4">
+                                    <input type="number" placeholder="Preço" className="w-1/2 bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.price} onChange={e => setFormData({ ...formData, price: e.target.value })} />
+                                    <select className="w-1/2 bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })}>
+                                        <option>Apparel</option><option>Sneakers</option><option>Accessories</option>
+                                    </select>
+                                </div>
+                                <input placeholder="Sub-categoria (ex: Hoodies)" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.subCategory} onChange={e => setFormData({ ...formData, subCategory: e.target.value })} />
+
+                                <div className="flex items-center gap-2">
+                                    <input
+                                        type="checkbox"
+                                        id="isAvailable"
+                                        checked={formData.isAvailable}
+                                        onChange={e => setFormData({ ...formData, isAvailable: e.target.checked })}
+                                        className="w-4 h-4 text-[#6d28d9] border-gray-300 rounded focus:ring-[#6d28d9]"
+                                    />
+                                    <label htmlFor="isAvailable" className="text-sm font-medium text-slate-700">Disponível na Loja</label>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-[#6d28d9] transition-colors relative bg-slate-50">
+                                {formData.image ? (
+                                    <img src={formData.image} alt="Preview" className="h-32 object-cover rounded mb-4" />
+                                ) : (
+                                    <Upload className="w-8 h-8 text-slate-400 mb-2" />
+                                )}
+                                <p className="text-slate-500 text-xs uppercase tracking-widest">Upload Imagem</p>
+                                <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleImageUpload} />
+                            </div>
+                        </div>
+                        <button onClick={handleSubmit} className="w-full mt-6 bg-slate-900 text-white py-3 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm">
+                            {editingProduct ? 'Salvar Alterações' : 'Criar Produto'}
+                        </button>
+                    </motion.div>
+                )}
+            </AnimatePresence>
+
+            {isLoading ? (
+                <div className="text-center py-10 text-slate-500">Carregando produtos...</div>
+            ) : (
+                <div className="space-y-4">
+                    {products.map(product => (
+                        <div key={product.id} className={`bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-6 group shadow-sm hover:shadow-md transition-shadow ${!product.isAvailable ? 'opacity-60' : ''}`}>
+                            <div className="w-16 h-16 bg-slate-100 rounded overflow-hidden flex-shrink-0 relative">
+                                <img src={product.image} className="w-full h-full object-cover" alt={product.name} />
+                                {!product.isAvailable && (
+                                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                                        <span className="text-[10px] text-white font-bold uppercase">Indisp.</span>
+                                    </div>
+                                )}
+                            </div>
+                            <div className="flex-1 grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
+                                <div>
+                                    <h4 className="font-bold text-slate-900 text-sm leading-tight mb-1">{product.name}</h4>
+                                    <p className="text-xs text-slate-500">{product.brand}</p>
+                                </div>
+                                <div className="text-sm text-slate-600">
+                                    {product.category} / {product.subCategory}
+                                </div>
+                                <div className="font-mono text-[#6d28d9] font-bold">
+                                    {formatCurrency(product.price)}
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                                <button onClick={() => handleEdit(product)} className="p-2 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-full transition-colors" title="Editar">
+                                    <Plus className="w-5 h-5 rotate-45" /> {/* Using Plus rotated as Edit icon alternative or import Edit/Pencil */}
+                                </button>
+                                <button onClick={() => handleDelete(product.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors" title="Excluir">
+                                    <Trash2 className="w-5 h-5" />
+                                </button>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}

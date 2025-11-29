@@ -1,0 +1,448 @@
+/* ===== FORCE LIGHT THEME ONLY - NO DARK MODE ===== */
+
+/* Override globals.css which sets color-scheme: dark */
+.admin-light-theme {
+  color-scheme: light !important;
+  background-color: rgb(248 250 252) !important;
+  /* slate-50 */
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+
+  /* Define custom CSS variables for borders */
+  --border: rgb(228 228 231);
+  /* zinc-200 - cor suave para borders */
+  --base-200: rgb(228 228 231);
+  /* zinc-200 */
+}
+
+/* Force light theme on all children */
+.admin-light-theme * {
+  color-scheme: light !important;
+}
+
+/* ===== TEXT COLORS ===== */
+
+/* Fix Tailwind text color classes that use CSS variables */
+.admin-light-theme .text-gray-900,
+.admin-light-theme .text-slate-900 {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+.admin-light-theme .text-gray-800,
+.admin-light-theme .text-slate-800 {
+  color: rgb(30 41 59) !important;
+  /* slate-800 */
+}
+
+.admin-light-theme .text-gray-700,
+.admin-light-theme .text-slate-700 {
+  color: rgb(51 65 85) !important;
+  /* slate-700 */
+}
+
+.admin-light-theme .text-gray-600,
+.admin-light-theme .text-slate-600 {
+  color: rgb(71 85 105) !important;
+  /* slate-600 */
+}
+
+.admin-light-theme .text-gray-500,
+.admin-light-theme .text-slate-500 {
+  color: rgb(100 116 139) !important;
+  /* slate-500 */
+}
+
+.admin-light-theme .text-gray-400,
+.admin-light-theme .text-slate-400 {
+  color: rgb(148 163 184) !important;
+  /* slate-400 */
+}
+
+.admin-light-theme .text-gray-300,
+.admin-light-theme .text-slate-300 {
+  color: rgb(203 213 225) !important;
+  /* slate-300 */
+}
+
+/* Headings - always dark */
+.admin-light-theme h1,
+.admin-light-theme h2,
+.admin-light-theme h3,
+.admin-light-theme h4,
+.admin-light-theme h5,
+.admin-light-theme h6 {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* Labels - always dark */
+.admin-light-theme label {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* Paragraphs and regular text - medium gray */
+.admin-light-theme p {
+  color: rgb(71 85 105) !important;
+  /* slate-600 */
+}
+
+/* Don't force color on divs - let them inherit or use their classes */
+.admin-light-theme div:not([class*="bg-"]):not(a):not(button) {
+  color: inherit;
+}
+
+/* ===== BACKGROUND COLORS ===== */
+
+/* Fix Tailwind background color classes that use CSS variables */
+.admin-light-theme .bg-white {
+  background-color: rgb(255 255 255) !important;
+}
+
+.admin-light-theme .bg-gray-50,
+.admin-light-theme .bg-slate-50 {
+  background-color: rgb(248 250 252) !important;
+  /* slate-50 */
+}
+
+.admin-light-theme .bg-gray-100,
+.admin-light-theme .bg-slate-100 {
+  background-color: rgb(241 245 249) !important;
+  /* slate-100 */
+}
+
+.admin-light-theme .bg-gray-200,
+.admin-light-theme .bg-slate-200 {
+  background-color: rgb(226 232 240) !important;
+  /* slate-200 */
+}
+
+.admin-light-theme .bg-gray-900,
+.admin-light-theme .bg-slate-900 {
+  background-color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* Muted background (used for hover states) */
+.admin-light-theme .bg-muted {
+  background-color: rgb(241 245 249) !important;
+  /* slate-100 */
+}
+
+/* Accent background (used for button hovers) */
+.admin-light-theme .bg-accent {
+  background-color: rgb(241 245 249) !important;
+  /* slate-100 */
+}
+
+/* Card background */
+.admin-light-theme .bg-card {
+  background-color: rgb(255 255 255) !important;
+}
+
+/* Background for transparent/input areas */
+.admin-light-theme .bg-background {
+  background-color: rgb(255 255 255) !important;
+}
+
+/* ===== TEXT COLOR UTILITIES ===== */
+
+/* Muted text (like card descriptions) */
+.admin-light-theme .text-muted-foreground {
+  color: rgb(100 116 139) !important;
+  /* slate-500 */
+}
+
+/* Accent text (for hover states) */
+.admin-light-theme .text-accent-foreground {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* Card text */
+.admin-light-theme .text-card-foreground {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* Green/Red for stats */
+.admin-light-theme .text-green-500 {
+  color: rgb(34 197 94) !important;
+}
+
+.admin-light-theme .text-green-600 {
+  color: rgb(22 163 74) !important;
+}
+
+.admin-light-theme .text-red-500 {
+  color: rgb(239 68 68) !important;
+}
+
+/* ===== BORDER COLORS ===== */
+
+/* Borders suaves usando variável --border */
+.admin-light-theme .border,
+.admin-light-theme .border-gray-200,
+.admin-light-theme .border-slate-200 {
+  border-color: var(--border) !important;
+  border-width: 1px !important;
+}
+
+.admin-light-theme .border-gray-300,
+.admin-light-theme .border-slate-300 {
+  border-color: rgb(212 212 216) !important;
+  /* zinc-300 */
+}
+
+/* Cards com borders suaves */
+.admin-light-theme [data-slot="card"] {
+  border-color: var(--border) !important;
+}
+
+/* Card content items com borders */
+.admin-light-theme [data-slot="card-content"] a.border,
+.admin-light-theme [data-slot="card-content"]>a {
+  border-color: var(--border) !important;
+}
+
+/* Tables com borders */
+.admin-light-theme table,
+.admin-light-theme table th,
+.admin-light-theme table td {
+  border-color: var(--border) !important;
+}
+
+.admin-light-theme table {
+  border-collapse: collapse;
+}
+
+.admin-light-theme table th,
+.admin-light-theme table td {
+  border-bottom: 1px solid var(--border);
+}
+
+/* ===== FORM INPUTS ===== */
+
+.admin-light-theme input,
+.admin-light-theme textarea,
+.admin-light-theme select {
+  background-color: white !important;
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+  border-color: rgb(226 232 240) !important;
+  /* slate-200 - border suave */
+  border-width: 1px !important;
+}
+
+.admin-light-theme input::placeholder,
+.admin-light-theme textarea::placeholder {
+  color: rgb(148 163 184) !important;
+  /* slate-400 */
+}
+
+/* Input no focus - border um pouco mais visível */
+.admin-light-theme input:focus,
+.admin-light-theme textarea:focus,
+.admin-light-theme select:focus {
+  border-color: rgb(203 213 225) !important;
+  /* slate-300 */
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgb(226 232 240 / 0.3) !important;
+  /* ring suave */
+}
+
+/* ===== BUTTONS - COMPREHENSIVE FIX ===== */
+.admin-light-theme button[class*="bg-gray-9"] *,
+.admin-light-theme a[class*="bg-black"] *,
+.admin-light-theme a[class*="bg-slate-9"] *,
+.admin-light-theme [class*="bg-primary"][class*="button"] *,
+.admin-light-theme [data-slot="button"][class*="bg-primary"] * {
+  color: white !important;
+}
+
+/* WHITE/LIGHT BUTTONS - with dark text */
+.admin-light-theme button[class*="bg-white"],
+.admin-light-theme button[class*="bg-slate-1"],
+.admin-light-theme button[class*="bg-slate-2"],
+.admin-light-theme button[class*="bg-gray-1"],
+.admin-light-theme button[class*="bg-gray-2"],
+.admin-light-theme a[class*="bg-white"],
+.admin-light-theme [class*="bg-secondary"][class*="button"],
+.admin-light-theme [data-slot="button"][class*="bg-secondary"] {
+  background-color: rgb(241 245 249) !important;
+  /* slate-100 */
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+  border-color: rgb(226 232 240) !important;
+  /* slate-200 */
+}
+
+/* Force dark text on all children of light buttons */
+.admin-light-theme button[class*="bg-white"] *,
+.admin-light-theme button[class*="bg-slate-1"] *,
+.admin-light-theme button[class*="bg-slate-2"] *,
+.admin-light-theme button[class*="bg-gray-1"] *,
+.admin-light-theme button[class*="bg-gray-2"] *,
+.admin-light-theme a[class*="bg-white"] *,
+.admin-light-theme [class*="bg-secondary"][class*="button"] *,
+.admin-light-theme [data-slot="button"][class*="bg-secondary"] *,
+.admin-light-theme [data-slot="button"][class*="border"]:not([class*="bg-"]) * {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* GHOST BUTTONS - transparent with dark text */
+.admin-light-theme button[class*="ghost"],
+.admin-light-theme a[class*="ghost"],
+.admin-light-theme [data-slot="button"][class*="ghost"] {
+  background-color: transparent !important;
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+.admin-light-theme button[class*="ghost"] *,
+.admin-light-theme a[class*="ghost"] *,
+.admin-light-theme [data-slot="button"][class*="ghost"] * {
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* DESTRUCTIVE/RED BUTTONS */
+.admin-light-theme button[class*="destructive"],
+.admin-light-theme button[class*="bg-red"],
+.admin-light-theme a[class*="destructive"] {
+  background-color: rgb(239 68 68) !important;
+  /* red-500 */
+  color: white !important;
+}
+
+.admin-light-theme button[class*="destructive"] *,
+.admin-light-theme button[class*="bg-red"] *,
+.admin-light-theme a[class*="destructive"] * {
+  color: white !important;
+}
+
+/* ICONS in buttons */
+.admin-light-theme button svg,
+.admin-light-theme a[role="button"] svg,
+.admin-light-theme [data-slot="button"] svg {
+  color: inherit !important;
+}
+
+/* ===== CARDS ===== */
+
+.admin-light-theme [class*="card"],
+.admin-light-theme [class*="bg-card"],
+.admin-light-theme [data-slot="card"] {
+  background-color: white !important;
+  color: rgb(15 23 42) !important;
+  border-color: rgb(226 232 240) !important;
+}
+
+/* ===== NO DARK MODE - BLOCK ALL DARK MODE MEDIA QUERIES ===== */
+
+
+
+/* ===== SPECIFIC OVERRIDES ===== */
+
+/* Ensure content links are visible (but DON'T use !important to allow Tailwind hover to work) */
+.admin-light-theme [class*="card"] a:not([class*="button"]),
+.admin-light-theme [data-slot="card"] a:not([class*="button"]),
+.admin-light-theme main a:not([class*="button"]):not([class*="flex"]):not([class*="items-center"]) {
+  color: rgb(37 99 235);
+  /* blue-600 */
+}
+
+.admin-light-theme [class*="card"] a:not([class*="button"]):hover,
+.admin-light-theme [data-slot="card"] a:not([class*="button"]):hover,
+.admin-light-theme main a:not([class*="button"]):not([class*="flex"]):not([class*="items-center"]):hover {
+  color: rgb(29 78 216);
+  /* blue-700 */
+}
+
+/* Table text */
+.admin-light-theme table {
+  color: rgb(15 23 42) !important;
+}
+
+.admin-light-theme th {
+  color: rgb(71 85 105) !important;
+}
+
+.admin-light-theme td {
+  color: rgb(15 23 42) !important;
+}
+
+/* ===== HOVER STATES ===== */
+
+/* Allow ALL Tailwind hover classes to work by NOT using !important to allow Tailwind hover to work */
+/* The hover:bg-muted, hover:bg-accent classes will work naturally */
+
+/* Ensure hover backgrounds work on links/buttons */
+.admin-light-theme a.hover\:bg-muted:hover,
+.admin-light-theme a[class*="hover:bg-muted"]:hover,
+.admin-light-theme [class*="hover:bg-muted"]:hover {
+  background-color: rgb(250 250 250) !important;
+  /* zinc-50 - muito suave */
+}
+
+.admin-light-theme button.hover\:bg-accent:hover,
+.admin-light-theme [class*="hover:bg-accent"]:hover {
+  background-color: rgb(244 244 245) !important;
+  /* zinc-100 */
+}
+
+.admin-light-theme [class*="hover:text-accent-foreground"]:hover {
+  color: rgb(15 23 42);
+  /* slate-900 */
+}
+
+/* Hover nos card-content links (Best Selling Products) */
+.admin-light-theme [data-slot="card-content"] a:hover {
+  background-color: rgb(250 250 250) !important;
+  /* zinc-50 */
+}
+
+/* ===== SIDEBAR AND NAVBAR FIXES ===== */
+
+/* Let Tailwind classes handle sidebar completely - no CSS overrides */
+/* The SidebarItem component has proper hover:bg-slate-100 hover:text-slate-900 classes */
+/* Our light theme wrapper ensures dark mode doesn't interfere */
+
+/* Explicitly enable hover on sidebar links */
+.admin-light-theme a[class*="hover:bg-slate-100"]:hover {
+  background-color: rgb(241 245 249) !important;
+  /* slate-100 */
+  color: rgb(15 23 42) !important;
+  /* slate-900 */
+}
+
+/* ===== BUTTON BORDER RADIUS ===== */
+
+/* Keep buttons rounded */
+.admin-light-theme button,
+.admin-light-theme a[role="button"],
+.admin-light-theme [data-slot="button"] {
+  border-radius: 0.375rem !important;
+  /* rounded-md */
+}
+
+/* Specific border radius overrides */
+.admin-light-theme button[class*="rounded-lg"],
+.admin-light-theme a[class*="rounded-lg"] {
+  border-radius: 0.5rem !important;
+  /* rounded-lg */
+}
+
+.admin-light-theme button[class*="rounded-full"],
+.admin-light-theme a[class*="rounded-full"] {
+  border-radius: 9999px !important;
+  /* rounded-full */
+}
+
+.admin-light-theme button[class*="rounded-xl"],
+.admin-light-theme a[class*="rounded-xl"] {
+  border-radius: 0.75rem !important;
+  /* rounded-xl */
+}

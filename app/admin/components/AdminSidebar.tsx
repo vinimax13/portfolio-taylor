@@ -1,0 +1,68 @@
+'use client';
+
+import React from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+    LayoutDashboard,
+    Image as ImageIcon,
+    Users,
+    DollarSign,
+    Store,
+    Shirt,
+    Zap
+} from 'lucide-react';
+import {
+    Sidebar,
+    SidebarHeader,
+    SidebarContent,
+    SidebarGroup,
+    SidebarItem,
+    SidebarFooter,
+} from "@/components/ui/sidebar";
+import { UserProfile } from "../UserProfile";
+
+export function AdminSidebar() {
+    const pathname = usePathname();
+
+    const isActive = (path: string) => pathname === path;
+
+    return (
+        <Sidebar>
+            <SidebarHeader className="p-4 border-b border-slate-200 bg-white">
+                <div className="flex items-center gap-3">
+                    <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
+                        <span className="text-white font-black italic text-xs">TR</span>
+                    </div>
+                    <div>
+                        <h1 className="font-black italic tracking-tighter text-slate-900 text-lg leading-none">TAYLOR</h1>
+                        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#6d28d9]">Admin Panel</p>
+                    </div>
+                </div>
+            </SidebarHeader>
+
+            <SidebarContent className="bg-slate-50">
+                <SidebarGroup title="Gestão">
+                    <div className="space-y-1 px-2">
+                        <SidebarItem icon={LayoutDashboard} label="Dashboard" href="/admin/dashboard" isActive={isActive('/admin/dashboard')} />
+                        <SidebarItem icon={Shirt} label="Produtos" href="/admin/products" isActive={isActive('/admin/products')} />
+                        <SidebarItem icon={Users} label="Pedidos" href="/admin/orders" isActive={isActive('/admin/orders')} />
+                        <SidebarItem icon={DollarSign} label="Gastos" href="/admin/expenses" isActive={isActive('/admin/expenses')} />
+                        <SidebarItem icon={ImageIcon} label="Galeria" href="/admin/gallery" isActive={isActive('/admin/gallery')} />
+                        <SidebarItem icon={Zap} label="Hero / Capa" href="/admin/hero" isActive={isActive('/admin/hero')} />
+                    </div>
+                </SidebarGroup>
+            </SidebarContent>
+
+            <SidebarFooter className="border-t border-slate-200 bg-white p-4">
+                <UserProfile />
+                <div className="mt-4 pt-4 border-t border-slate-100">
+                    <Link href="/nitro-repack" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#6d28d9] transition-colors">
+                        <Store className="w-4 h-4" />
+                        Ir para Loja
+                    </Link>
+                </div>
+            </SidebarFooter>
+        </Sidebar>
+    );
+}

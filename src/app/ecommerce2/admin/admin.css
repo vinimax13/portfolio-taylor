@@ -1,0 +1,37 @@
+/* Force light theme in admin area - override dark mode media queries */
+.admin-light-theme,
+.admin-light-theme * {
+  color-scheme: light !important;
+}
+
+/* Override dark mode background colors */
+.admin-light-theme input,
+.admin-light-theme textarea,
+.admin-light-theme select {
+  background-color: white !important;
+  color: rgb(15 23 42) !important; /* slate-900 */
+  border-color: rgb(226 232 240) !important; /* slate-200 */
+}
+
+.admin-light-theme input::placeholder,
+.admin-light-theme textarea::placeholder {
+  color: rgb(148 163 184) !important; /* slate-400 */
+}
+
+/* Override dark mode text colors */
+.admin-light-theme label,
+.admin-light-theme h1,
+.admin-light-theme h2,
+.admin-light-theme h3,
+.admin-light-theme p,
+.admin-light-theme span,
+.admin-light-theme div {
+  color: inherit !important;
+}
+
+/* Ensure cards stay light */
+.admin-light-theme [class*="card"],
+.admin-light-theme [class*="bg-white"] {
+  background-color: white !important;
+}
+
