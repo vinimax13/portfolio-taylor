@@ -36,7 +36,7 @@ export default function AdminExpensesPage() {
                     <select className="bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={newExpense.category} onChange={e => setNewExpense({ ...newExpense, category: e.target.value })}>
                         <option>Matéria Prima</option><option>Marketing</option><option>Serviços</option><option>Outros</option>
                     </select>
-                    <button onClick={addExpense} className="bg-slate-900 text-white px-6 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm">
+                    <button onClick={addExpense} className="bg-slate-900 text-white px-6 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm cursor-pointer">
                         <Plus className="w-5 h-5" />
                     </button>
                 </div>
@@ -54,7 +54,7 @@ export default function AdminExpensesPage() {
                         </div>
                         <div className="flex items-center gap-6">
                             <span className="font-mono text-red-500">- {formatCurrency(expense.amount)}</span>
-                            <button onClick={() => handleDelete(expense.id)} className="text-slate-400 hover:text-red-500"><Trash2 className="w-4 h-4" /></button>
+                            <button onClick={() => handleDelete(expense.id)} className="text-slate-400 hover:text-red-500 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
                         </div>
                     </div>
                 ))}

@@ -181,7 +181,7 @@ export default function AdminProductsPage() {
                                 <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleImageUpload} />
                             </div>
                         </div>
-                        <button onClick={handleSubmit} className="w-full mt-6 bg-slate-900 text-white py-3 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm">
+                        <button onClick={handleSubmit} className="w-full mt-6 bg-slate-900 text-white py-3 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm cursor-pointer">
                             {editingProduct ? 'Salvar Alterações' : 'Criar Produto'}
                         </button>
                     </motion.div>
@@ -222,10 +222,10 @@ export default function AdminProductsPage() {
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
-                                <button onClick={() => handleEdit(product)} className="p-2 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-full transition-colors" title="Editar">
+                                <button onClick={() => handleEdit(product)} className="p-2 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-full transition-colors cursor-pointer" title="Editar">
                                     <Plus className="w-5 h-5 rotate-45" /> {/* Using Plus rotated as Edit icon alternative or import Edit/Pencil */}
                                 </button>
-                                <button onClick={() => handleDelete(product.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors" title="Excluir">
+                                <button onClick={() => handleDelete(product.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors cursor-pointer" title="Excluir">
                                     <Trash2 className="w-5 h-5" />
                                 </button>
                             </div>

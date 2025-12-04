@@ -37,7 +37,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
                         <h3 className="text-xl font-black italic tracking-tighter text-slate-900">PEDIDO #{order.id}</h3>
                         <p className="text-sm text-slate-500">{order.date} • {order.customer}</p>
                     </div>
-                    <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors">
+                    <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-full transition-colors cursor-pointer">
                         <X className="w-5 h-5 text-slate-500" />
                     </button>
                 </div>
@@ -48,13 +48,13 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
                         <div className="flex justify-between items-start mb-2">
                             <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500">Endereço de Entrega</h4>
                             {!isEditingAddress ? (
-                                <button onClick={() => setIsEditingAddress(true)} className="text-[#6d28d9] text-xs font-bold uppercase tracking-wider hover:underline">
+                                <button onClick={() => setIsEditingAddress(true)} className="text-[#6d28d9] text-xs font-bold uppercase tracking-wider hover:underline cursor-pointer">
                                     Editar
                                 </button>
                             ) : (
                                 <div className="flex gap-2">
-                                    <button onClick={() => setIsEditingAddress(false)} className="text-slate-500 text-xs font-bold uppercase tracking-wider hover:underline">Cancelar</button>
-                                    <button onClick={handleSaveAddress} className="text-[#6d28d9] text-xs font-bold uppercase tracking-wider hover:underline">Salvar</button>
+                                    <button onClick={() => setIsEditingAddress(false)} className="text-slate-500 text-xs font-bold uppercase tracking-wider hover:underline cursor-pointer">Cancelar</button>
+                                    <button onClick={handleSaveAddress} className="text-[#6d28d9] text-xs font-bold uppercase tracking-wider hover:underline cursor-pointer">Salvar</button>
                                 </div>
                             )}
                         </div>
@@ -100,8 +100,8 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
                 </div>
 
                 <div className="bg-slate-50 p-4 border-t border-slate-200 flex justify-end gap-3 shrink-0">
-                    <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Fechar</button>
-                    <button className="px-4 py-2 text-sm font-bold uppercase tracking-widest bg-slate-900 text-white rounded hover:bg-slate-800 shadow-sm">
+                    <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Fechar</button>
+                    <button className="px-4 py-2 text-sm font-bold uppercase tracking-widest bg-slate-900 text-white rounded hover:bg-slate-800 shadow-sm cursor-pointer">
                         Imprimir Pedido
                     </button>
                 </div>
@@ -147,7 +147,7 @@ export default function AdminOrdersPage() {
                                 <td className="p-4 text-center">
                                     <button
                                         onClick={() => setSelectedOrder(order)}
-                                        className="text-slate-400 hover:text-[#6d28d9] transition-colors"
+                                        className="text-slate-400 hover:text-[#6d28d9] transition-colors cursor-pointer"
                                         title="Ver Detalhes"
                                     >
                                         <Search className="w-5 h-5" />

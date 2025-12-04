@@ -141,7 +141,7 @@ export default function AdminHeroPage() {
                         </div>
                     </div>
 
-                    <button onClick={handleSave} className="w-full bg-slate-900 text-white py-4 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm flex items-center justify-center gap-2">
+                    <button onClick={handleSave} className="w-full bg-slate-900 text-white py-4 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm flex items-center justify-center gap-2 cursor-pointer">
                         <Zap className="w-5 h-5" /> Salvar Alterações
                     </button>
                 </div>

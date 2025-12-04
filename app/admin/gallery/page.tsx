@@ -128,7 +128,7 @@ export default function AdminGalleryPage() {
         <div className="space-y-6">
             <div className="flex justify-between items-center">
                 <h2 className="text-3xl font-black italic tracking-tighter text-slate-900">MANIPULAÇÃO DA GALERIA</h2>
-                <button onClick={handleSaveChanges} className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-6 py-2 rounded font-bold uppercase tracking-widest text-xs shadow-sm flex items-center gap-2 transition-colors">
+                <button onClick={handleSaveChanges} className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-6 py-2 rounded font-bold uppercase tracking-widest text-xs shadow-sm flex items-center gap-2 transition-colors cursor-pointer">
                     <Zap className="w-4 h-4" /> Salvar Alterações
                 </button>
             </div>
@@ -160,13 +160,13 @@ export default function AdminGalleryPage() {
                             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
                                 <button
                                     onClick={() => openEdit(idx)}
-                                    className="bg-white text-slate-900 px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#6d28d9] hover:text-white transition-colors flex items-center gap-2"
+                                    className="bg-white text-slate-900 px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#6d28d9] hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
                                 >
                                     <Users className="w-4 h-4" /> Editar
                                 </button>
                                 <button
                                     onClick={() => handleDelete(idx)}
-                                    className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
+                                    className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors cursor-pointer"
                                     title="Excluir"
                                 >
                                     <Trash2 className="w-5 h-5" />
@@ -195,7 +195,7 @@ export default function AdminGalleryPage() {
                         >
                             <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                                 <h3 className="font-bold text-slate-900 uppercase tracking-widest">Editar Detalhes</h3>
-                                <button onClick={() => setEditingIndex(null)}><X className="w-5 h-5 text-slate-400 hover:text-slate-900" /></button>
+                                <button onClick={() => setEditingIndex(null)} className="cursor-pointer"><X className="w-5 h-5 text-slate-400 hover:text-slate-900" /></button>
                             </div>
                             <div className="p-6 space-y-4">
                                 <div>
@@ -232,8 +232,8 @@ export default function AdminGalleryPage() {
                                 </div>
                             </div>
                             <div className="p-6 bg-slate-50 border-t border-slate-200 flex justify-end gap-3">
-                                <button onClick={() => setEditingIndex(null)} className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Cancelar</button>
-                                <button onClick={saveEdit} className="px-6 py-2 bg-[#6d28d9] text-white font-bold uppercase tracking-widest text-xs rounded hover:bg-[#5b21b6]">Salvar</button>
+                                <button onClick={() => setEditingIndex(null)} className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Cancelar</button>
+                                <button onClick={saveEdit} className="px-6 py-2 bg-[#6d28d9] text-white font-bold uppercase tracking-widest text-xs rounded hover:bg-[#5b21b6] cursor-pointer">Salvar</button>
                             </div>
                         </motion.div>
                     </div>
