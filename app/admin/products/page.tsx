@@ -5,6 +5,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Upload } from 'lucide-react';
 import { Product, formatCurrency } from '../../data';
 
+const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+const FOOTWEAR_SIZES = ['34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44'];
+
 export default function AdminProductsPage() {
     const [products, setProducts] = useState<Product[]>([]);
     const [isLoading, setIsLoading] = useState(true);
@@ -17,7 +20,8 @@ export default function AdminProductsPage() {
         category: 'Apparel',
         subCategory: '',
         image: '',
-        isAvailable: true
+        isAvailable: true,
+        sizes: [] as string[]
     });
 
     const fetchProducts = async () => {
@@ -49,6 +53,15 @@ export default function AdminProductsPage() {
         }
     };
 
+    const toggleSize = (size: string) => {
+        setFormData(prev => {
+            const sizes = prev.sizes.includes(size)
+                ? prev.sizes.filter(s => s !== size)
+                : [...prev.sizes, size];
+            return { ...prev, sizes };
+        });
+    };
+
     const handleSubmit = async () => {
         if (!formData.name || !formData.price) return;
 
@@ -66,7 +79,7 @@ export default function AdminProductsPage() {
                 fetchProducts();
                 setIsFormOpen(false);
                 setEditingProduct(null);
-                setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true });
+                setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true, sizes: [] });
             }
         } catch (error) {
             console.error("Failed to save product", error);
@@ -81,7 +94,8 @@ export default function AdminProductsPage() {
             category: product.category,
             subCategory: product.subCategory || '',
             image: product.image,
-            isAvailable: product.isAvailable ?? true
+            isAvailable: product.isAvailable ?? true,
+            sizes: product.sizes || []
         });
         setIsFormOpen(true);
     };
@@ -105,7 +119,7 @@ export default function AdminProductsPage() {
                 <button
                     onClick={() => {
                         setEditingProduct(null);
-                        setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true });
+                        setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true, sizes: [] });
                         setIsFormOpen(!isFormOpen);
                     }}
                     className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-4 py-2 rounded flex items-center gap-2 font-bold uppercase tracking-widest text-xs shadow-sm"
@@ -127,6 +141,24 @@ export default function AdminProductsPage() {
                                     </select>
                                 </div>
                                 <input placeholder="Sub-categoria (ex: Hoodies)" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.subCategory} onChange={e => setFormData({ ...formData, subCategory: e.target.value })} />
+
+                                <div className="space-y-2">
+                                    <label className="text-sm font-medium text-slate-700">Tamanhos Disponíveis</label>
+                                    <div className="flex flex-wrap gap-2">
+                                        {[...APPAREL_SIZES, ...FOOTWEAR_SIZES].map(size => (
+                                            <button
+                                                key={size}
+                                                onClick={() => toggleSize(size)}
+                                                className={`px-3 py-1 rounded text-xs font-bold border transition-colors ${formData.sizes.includes(size)
+                                                    ? 'bg-[#6d28d9] text-white border-[#6d28d9]'
+                                                    : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#6d28d9]'
+                                                    }`}
+                                            >
+                                                {size}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
 
                                 <div className="flex items-center gap-2">
                                     <input
@@ -177,6 +209,13 @@ export default function AdminProductsPage() {
                                 </div>
                                 <div className="text-sm text-slate-600">
                                     {product.category} / {product.subCategory}
+                                    {product.sizes && product.sizes.length > 0 && (
+                                        <div className="flex gap-1 mt-1 flex-wrap">
+                                            {product.sizes.map(s => (
+                                                <span key={s} className="text-[10px] bg-slate-100 px-1 rounded text-slate-500">{s}</span>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                                 <div className="font-mono text-[#6d28d9] font-bold">
                                     {formatCurrency(product.price)}
