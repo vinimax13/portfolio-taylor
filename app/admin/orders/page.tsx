@@ -113,10 +113,42 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
 export default function AdminOrdersPage() {
     const [orders] = useState(INITIAL_ORDERS);
     const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+    const [searchTerm, setSearchTerm] = useState('');
+    const [statusFilter, setStatusFilter] = useState('Todos');
+
+    const filteredOrders = orders.filter(order => {
+        const matchesSearch = order.customer.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            order.id.toString().includes(searchTerm);
+        const matchesStatus = statusFilter === 'Todos' || order.status === statusFilter;
+        return matchesSearch && matchesStatus;
+    });
 
     return (
         <div className="space-y-6">
             <h2 className="text-3xl font-black italic tracking-tighter text-slate-900">PEDIDOS RECENTES</h2>
+
+            <div className="flex flex-col md:flex-row gap-4">
+                <div className="relative flex-1">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                    <input
+                        placeholder="Buscar por cliente ou ID..."
+                        className="w-full pl-10 bg-white p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none"
+                        value={searchTerm}
+                        onChange={e => setSearchTerm(e.target.value)}
+                    />
+                </div>
+                <select
+                    className="bg-white p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none cursor-pointer"
+                    value={statusFilter}
+                    onChange={e => setStatusFilter(e.target.value)}
+                >
+                    <option value="Todos">Todos os Status</option>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Enviado">Enviado</option>
+                    <option value="Entregue">Entregue</option>
+                </select>
+            </div>
+
             <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
                 <table className="w-full text-left text-sm text-slate-600">
                     <thead className="bg-slate-50 text-xs uppercase tracking-widest font-bold text-slate-500 border-b border-slate-200">
@@ -130,7 +162,7 @@ export default function AdminOrdersPage() {
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200">
-                        {orders.map(order => (
+                        {filteredOrders.map(order => (
                             <tr key={order.id} className="hover:bg-slate-50 transition-colors group">
                                 <td className="p-4 font-mono text-slate-900">#{order.id}</td>
                                 <td className="p-4 font-bold text-slate-900">{order.customer}</td>
