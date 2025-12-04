@@ -15,7 +15,7 @@ const FixedTopLabel = () => (
         className="pointer-events-none fixed left-1/2 top-8 z-50 -translate-x-1/2 text-center uppercase mix-blend-difference"
     >
         <span className="block text-[0.6rem] tracking-[0.6em] text-zinc-400 md:text-xs">Nitro Agency</span>
-        <span className="block font-black text-xl font-heading tracking-[0.4em] text-white md:text-2xl mt-1">KAI Z3N</span>
+        <span className="block font-black text-xl font-heading tracking-[0.4em] text-white md:text-2xl mt-1">NITRO REPACKS</span>
     </motion.div>
 );
 
@@ -79,11 +79,11 @@ const HeroModelSection = ({ onShopClick, settings }: { onShopClick: () => void, 
                     className="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-10"
                 >
                     <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic tracking-tighter text-white drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] mix-blend-overlay">
-                        {settings.modelName?.split(' ')[0] || 'KAI'}
+                        {settings.modelName?.split(' ')[0] || 'NITRO'}
                     </h1>
                     <div className="h-px w-20 bg-white/50 hidden md:block"></div>
                     <h1 className="text-6xl md:text-8xl lg:text-9xl font-black italic tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-zinc-500 drop-shadow-2xl">
-                        {settings.modelName?.split(' ').slice(1).join(' ') || 'Z3N'}
+                        {settings.modelName?.split(' ').slice(1).join(' ') || 'REPACKS'}
                     </h1>
                 </motion.div>
 
@@ -210,7 +210,7 @@ export default function Home() {
             <div className="min-h-screen bg-black flex items-center justify-center">
                 <div className="animate-pulse">
                     <span className="block text-[0.6rem] tracking-[0.6em] text-zinc-400 md:text-xs text-center uppercase mb-2">Nitro Agency</span>
-                    <span className="block font-black text-xl font-heading tracking-[0.4em] text-white md:text-2xl">KAI Z3N</span>
+                    <span className="block font-black text-xl font-heading tracking-[0.4em] text-white md:text-2xl">NITRO REPACKS</span>
                 </div>
             </div>
         );

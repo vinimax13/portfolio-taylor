@@ -35,7 +35,7 @@ export async function POST(request: Request) {
             settings = await prisma.heroSettings.create({
                 data: {
                     heroImage: heroImage || '',
-                    modelName: modelName || 'KAI Z3N',
+                    modelName: modelName || 'NITRO REPACKS',
                     subtitle: subtitle || 'Modelo da Ilha do Governador',
                 }
             });

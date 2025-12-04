@@ -22,7 +22,7 @@ interface GalleryImage {
 export default function AdminHeroPage() {
     const [heroSettings, setHeroSettings] = useState<HeroSettings>({
         heroImage: '',
-        modelName: 'KAI Z3N',
+        modelName: 'NITRO REPACKS',
         subtitle: 'Modelo da Ilha do Governador'
     });
     const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
