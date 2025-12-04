@@ -14,6 +14,7 @@ interface GalleryImage {
 
 export default function AdminGalleryPage() {
     const [images, setImages] = useState<GalleryImage[]>([]);
+    const [isLoading, setIsLoading] = useState(true);
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
     const [editForm, setEditForm] = useState({ title: '', description: '', src: '' });
 
@@ -25,7 +26,8 @@ export default function AdminGalleryPage() {
                     setImages(data);
                 }
             })
-            .catch(err => console.error("Failed to fetch gallery images", err));
+            .catch(err => console.error("Failed to fetch gallery images", err))
+            .finally(() => setIsLoading(false));
     }, []);
 
     const toBase64 = (file: File) => new Promise<string>((resolve, reject) => {
@@ -138,34 +140,47 @@ export default function AdminGalleryPage() {
                     <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleUpload} />
                 </div>
 
-                {images.map((img, idx) => (
-                    <div key={idx} className="relative aspect-[3/4] group shadow-sm rounded-lg overflow-hidden bg-slate-100">
-                        <img src={img.src} className="w-full h-full object-cover" alt={`Gallery ${idx}`} />
-
-                        {/* Overlay Actions */}
-                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
-                            <button
-                                onClick={() => openEdit(idx)}
-                                className="bg-white text-slate-900 px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#6d28d9] hover:text-white transition-colors flex items-center gap-2"
-                            >
-                                <Users className="w-4 h-4" /> Editar
-                            </button>
-                            <button
-                                onClick={() => handleDelete(idx)}
-                                className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
-                                title="Excluir"
-                            >
-                                <Trash2 className="w-5 h-5" />
-                            </button>
+                {isLoading ? (
+                    // Skeleton Loading
+                    Array.from({ length: 8 }).map((_, i) => (
+                        <div key={i} className="aspect-[3/4] bg-slate-100 rounded-lg animate-pulse flex flex-col overflow-hidden">
+                            <div className="flex-1 bg-slate-200" />
+                            <div className="h-16 bg-slate-100 p-4 space-y-2">
+                                <div className="h-3 bg-slate-200 rounded w-3/4" />
+                                <div className="h-2 bg-slate-200 rounded w-1/2" />
+                            </div>
                         </div>
+                    ))
+                ) : (
+                    images.map((img, idx) => (
+                        <div key={idx} className="relative aspect-[3/4] group shadow-sm rounded-lg overflow-hidden bg-slate-100">
+                            <img src={img.src} className="w-full h-full object-cover" alt={`Gallery ${idx}`} />
 
-                        {/* Info Badge */}
-                        <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-transform">
-                            <p className="text-white text-xs font-bold truncate">{img.title}</p>
-                            <p className="text-zinc-300 text-[10px] truncate">{img.description}</p>
+                            {/* Overlay Actions */}
+                            <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
+                                <button
+                                    onClick={() => openEdit(idx)}
+                                    className="bg-white text-slate-900 px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-[#6d28d9] hover:text-white transition-colors flex items-center gap-2"
+                                >
+                                    <Users className="w-4 h-4" /> Editar
+                                </button>
+                                <button
+                                    onClick={() => handleDelete(idx)}
+                                    className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
+                                    title="Excluir"
+                                >
+                                    <Trash2 className="w-5 h-5" />
+                                </button>
+                            </div>
+
+                            {/* Info Badge */}
+                            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 translate-y-full group-hover:translate-y-0 transition-transform">
+                                <p className="text-white text-xs font-bold truncate">{img.title}</p>
+                                <p className="text-zinc-300 text-[10px] truncate">{img.description}</p>
+                            </div>
                         </div>
-                    </div>
-                ))}
+                    ))
+                )}
             </div>
 
             {/* Edit Modal */}
