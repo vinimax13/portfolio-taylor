@@ -28,7 +28,8 @@
       "Bash(else echo \"Build may have failed\")",
       "Bash(fi)",
       "Bash(else echo \"❌ Build may have failed\")",
-      "Bash(if [ -f \".next/BUILD_ID\" ])"
+      "Bash(if [ -f \".next/BUILD_ID\" ])",
+      "Bash(find:*)"
     ],
     "deny": [],
     "ask": []

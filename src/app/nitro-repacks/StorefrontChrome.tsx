@@ -15,7 +15,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { logout } from "../actions/auth";
+// Auth functionality disabled
 import { User, LogOut, Package } from "lucide-react";
 
 const NAV_LINKS = [
@@ -108,8 +108,8 @@ export default function StorefrontChrome({ children }: { children: React.ReactNo
                   <DropdownMenuSeparator />
                   <DropdownMenuItem
                     className="text-red-600 cursor-pointer focus:text-red-600 focus:bg-red-50"
-                    onClick={async () => {
-                      await logout();
+                    onClick={() => {
+                      // Auth disabled - just redirect
                       router.push("/login");
                     }}
                   >

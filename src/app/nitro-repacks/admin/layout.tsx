@@ -7,20 +7,11 @@ export const metadata: Metadata = {
   title: "Nitro Repacks - Admin",
 };
 
-import { redirect } from "next/navigation";
-import { getAdminUser } from "@/lib/auth";
-
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
-  const admin = await getAdminUser();
-
-  if (!admin) {
-    redirect("/nitro-repacks/admin/login");
-  }
-
+  // Authentication temporarily disabled
   return (
     <div className={`admin-light-theme bg-slate-50 text-slate-900 ${GeistSans.className}`} style={{ colorScheme: 'light' }}>
       <AdminShell>{children}</AdminShell>
     </div>
   );
 }
-

@@ -1,5 +1,4 @@
 import HomePageWrapper from "./HomePageWrapper";
-import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
@@ -10,7 +9,7 @@ type GalleryImage = {
   orientation?: "portrait" | "landscape" | "square";
 };
 
-// Fotos padrão caso não haja no banco
+// Fotos padrão
 const defaultHeroGallery = [
   "/images/image-3.jpg",
   "/images/image-2.jpg",
@@ -82,75 +81,24 @@ const defaultGalleryImages: GalleryImage[] = [
   },
 ];
 
-async function getHomepageImages() {
-  try {
-    const images = await prisma.homepageImage.findMany({
-      where: { active: true },
-      orderBy: { sortOrder: 'asc' },
-    });
-
-    const heroImages = images
-      .filter((img: any) => img.section === "hero")
-      .map((img: any) => img.imageUrl);
-
-    const galleryImages: GalleryImage[] = images
-      .filter((img: any) => img.section === "gallery")
-      .map((img: any) => ({
-        src: img.imageUrl,
-        title: img.title ?? undefined,
-        subtitle: img.subtitle ?? undefined,
-        orientation: (img.orientation as "portrait" | "landscape" | "square") || "portrait",
-      }));
-
-    return {
-      heroGallery: heroImages.length > 0 ? heroImages : defaultHeroGallery,
-      galleryImages: galleryImages.length > 0 ? galleryImages : defaultGalleryImages,
-    };
-  } catch (error) {
-    console.error("Error fetching homepage images:", error);
-    return {
-      heroGallery: defaultHeroGallery,
-      galleryImages: defaultGalleryImages,
-    };
-  }
-}
-
-async function getPersonalInfo() {
-  try {
-    const info = await prisma.personalInfo.findFirst({
-      where: { key: "default" },
-    });
-
-    return {
-      name: info?.name || "Taylor Vinicius",
-      description: info?.description || "Professional model based in São Paulo",
-      stats: [
-        { label: "Hair Color", value: info?.hairColor || "Blonde" },
-        { label: "Eyes", value: info?.eyes || "Blue" },
-        { label: "Height", value: info?.height || "188" },
-        { label: "Shoe Size", value: info?.shoeSize || "42" },
-        { label: "Bust / Waist / Hips", value: `${info?.bust || "94"} - ${info?.waist || "73"} - ${info?.hips || "93"}` },
-      ],
-    };
-  } catch (error) {
-    console.error("Error fetching personal info:", error);
-    return {
-      name: "Taylor Vinicius",
-      description: "Professional model based in São Paulo",
-      stats: [
-        { label: "Hair Color", value: "Blonde" },
-        { label: "Eyes", value: "Blue" },
-        { label: "Height", value: "188" },
-        { label: "Shoe Size", value: "42" },
-        { label: "Bust / Waist / Hips", value: "94 - 73 - 93" },
-      ],
-    };
-  }
-}
+const defaultPersonalInfo = {
+  name: "Taylor Vinicius",
+  description: "Professional model based in São Paulo",
+  stats: [
+    { label: "Hair Color", value: "Blonde" },
+    { label: "Eyes", value: "Blue" },
+    { label: "Height", value: "188" },
+    { label: "Shoe Size", value: "42" },
+    { label: "Bust / Waist / Hips", value: "94 - 73 - 93" },
+  ],
+};
 
 export default async function Page() {
-  const { heroGallery, galleryImages } = await getHomepageImages();
-  const personalInfo = await getPersonalInfo();
-
-  return <HomePageWrapper heroGallery={heroGallery} galleryImages={galleryImages} personalInfo={personalInfo} />;
+  return (
+    <HomePageWrapper
+      heroGallery={defaultHeroGallery}
+      galleryImages={defaultGalleryImages}
+      personalInfo={defaultPersonalInfo}
+    />
+  );
 }
