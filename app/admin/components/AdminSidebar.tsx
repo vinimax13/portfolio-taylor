@@ -22,13 +22,12 @@ import {
 } from "@/components/ui/sidebar";
 import { UserProfile } from "../UserProfile";
 
-export function AdminSidebar() {
+export function AdminMenu() {
     const pathname = usePathname();
-
     const isActive = (path: string) => pathname === path;
 
     return (
-        <Sidebar>
+        <>
             <SidebarHeader className="p-4 border-b border-slate-200 bg-white">
                 <div className="flex items-center gap-3">
                     <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
@@ -63,6 +62,14 @@ export function AdminSidebar() {
                     </Link>
                 </div>
             </SidebarFooter>
+        </>
+    );
+}
+
+export function AdminSidebar() {
+    return (
+        <Sidebar className="hidden md:flex">
+            <AdminMenu />
         </Sidebar>
     );
 }
