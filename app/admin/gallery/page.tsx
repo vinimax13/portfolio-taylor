@@ -15,7 +15,7 @@ interface GalleryImage {
 export default function AdminGalleryPage() {
     const [images, setImages] = useState<GalleryImage[]>([]);
     const [editingIndex, setEditingIndex] = useState<number | null>(null);
-    const [editForm, setEditForm] = useState({ title: '', description: '' });
+    const [editForm, setEditForm] = useState({ title: '', description: '', src: '' });
 
     useEffect(() => {
         fetch('/api/gallery')
@@ -83,7 +83,7 @@ export default function AdminGalleryPage() {
 
     const openEdit = (index: number) => {
         setEditingIndex(index);
-        setEditForm({ title: images[index].title, description: images[index].description });
+        setEditForm({ title: images[index].title, description: images[index].description, src: images[index].src });
     };
 
     const saveEdit = async () => {
@@ -183,6 +183,22 @@ export default function AdminGalleryPage() {
                                 <button onClick={() => setEditingIndex(null)}><X className="w-5 h-5 text-slate-400 hover:text-slate-900" /></button>
                             </div>
                             <div className="p-6 space-y-4">
+                                <div>
+                                    <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Imagem</label>
+                                    <div className="flex items-center gap-4">
+                                        <img src={editForm.src || images[editingIndex].src} alt="Preview" className="w-16 h-16 object-cover rounded border border-slate-200" />
+                                        <label className="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-2 rounded text-xs font-bold uppercase tracking-wider transition-colors">
+                                            Trocar Foto
+                                            <input type="file" className="hidden" onChange={async (e) => {
+                                                const file = e.target.files?.[0];
+                                                if (file) {
+                                                    const base64 = await toBase64(file);
+                                                    setEditForm({ ...editForm, src: base64 });
+                                                }
+                                            }} />
+                                        </label>
+                                    </div>
+                                </div>
                                 <div>
                                     <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Título</label>
                                     <input

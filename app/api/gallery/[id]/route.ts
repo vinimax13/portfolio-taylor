@@ -7,7 +7,7 @@ const prisma = new PrismaClient();
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
     try {
         const body = await request.json();
-        const { title, description } = body;
+        const { title, description, src } = body;
         const { id } = await params;
 
         const updatedImage = await prisma.galleryImage.update({
@@ -15,6 +15,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
             data: {
                 title,
                 description,
+                src,
             }
         });
 

@@ -22,6 +22,7 @@ export interface Order {
     status: string;
     items: number;
     itemsList: Product[];
+    address?: string;
 }
 
 export interface Expense {
@@ -153,7 +154,8 @@ export const INITIAL_ORDERS: Order[] = [
         total: 639.80,
         status: "Enviado",
         items: 2,
-        itemsList: [INITIAL_PRODUCTS[0], INITIAL_PRODUCTS[1]]
+        itemsList: [INITIAL_PRODUCTS[0], INITIAL_PRODUCTS[1]],
+        address: "Rua das Flores, 123 - São Paulo, SP"
     },
     {
         id: 1024,
@@ -162,7 +164,8 @@ export const INITIAL_ORDERS: Order[] = [
         total: 289.90,
         status: "Pendente",
         items: 1,
-        itemsList: [INITIAL_PRODUCTS[0]]
+        itemsList: [INITIAL_PRODUCTS[0]],
+        address: "Av. Paulista, 1000 - Apt 45 - São Paulo, SP"
     },
     {
         id: 1025,
@@ -171,7 +174,8 @@ export const INITIAL_ORDERS: Order[] = [
         total: 1299.00,
         status: "Processando",
         items: 4,
-        itemsList: [INITIAL_PRODUCTS[4], INITIAL_PRODUCTS[5]]
+        itemsList: [INITIAL_PRODUCTS[4], INITIAL_PRODUCTS[5]],
+        address: "Rua Augusta, 500 - São Paulo, SP"
     },
 ];
 

@@ -3,10 +3,26 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X } from 'lucide-react';
+import { toast } from 'sonner';
 import { INITIAL_ORDERS, formatCurrency, Order } from '../../data';
 
 const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, isOpen: boolean, onClose: () => void }) => {
+    const [isEditingAddress, setIsEditingAddress] = useState(false);
+    const [address, setAddress] = useState(order?.address || '');
+
+    // Update local state when order changes
+    React.useEffect(() => {
+        if (order) setAddress(order.address || '');
+    }, [order]);
+
     if (!isOpen || !order) return null;
+
+    const handleSaveAddress = () => {
+        // In a real app, this would call an API
+        order.address = address; // Update local mock object
+        setIsEditingAddress(false);
+        toast.success("Endereço atualizado!");
+    };
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
@@ -14,9 +30,9 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white rounded-lg shadow-xl w-full max-w-2xl overflow-hidden"
+                className="bg-white rounded-lg shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
-                <div className="flex justify-between items-center p-6 border-b border-slate-200">
+                <div className="flex justify-between items-center p-6 border-b border-slate-200 shrink-0">
                     <div>
                         <h3 className="text-xl font-black italic tracking-tighter text-slate-900">PEDIDO #{order.id}</h3>
                         <p className="text-sm text-slate-500">{order.date} • {order.customer}</p>
@@ -26,7 +42,34 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
                     </button>
                 </div>
 
-                <div className="p-6 max-h-[60vh] overflow-y-auto">
+                <div className="p-6 overflow-y-auto">
+                    {/* Address Section */}
+                    <div className="mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <div className="flex justify-between items-start mb-2">
+                            <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500">Endereço de Entrega</h4>
+                            {!isEditingAddress ? (
+                                <button onClick={() => setIsEditingAddress(true)} className="text-[#6d28d9] text-xs font-bold uppercase tracking-wider hover:underline">
+                                    Editar
+                                </button>
+                            ) : (
+                                <div className="flex gap-2">
+                                    <button onClick={() => setIsEditingAddress(false)} className="text-slate-500 text-xs font-bold uppercase tracking-wider hover:underline">Cancelar</button>
+                                    <button onClick={handleSaveAddress} className="text-[#6d28d9] text-xs font-bold uppercase tracking-wider hover:underline">Salvar</button>
+                                </div>
+                            )}
+                        </div>
+                        {isEditingAddress ? (
+                            <textarea
+                                className="w-full p-2 text-sm border border-slate-300 rounded focus:ring-2 focus:ring-[#6d28d9]/20 outline-none"
+                                value={address}
+                                onChange={(e) => setAddress(e.target.value)}
+                                rows={2}
+                            />
+                        ) : (
+                            <p className="text-sm text-slate-900">{address || 'Endereço não informado'}</p>
+                        )}
+                    </div>
+
                     <div className="space-y-4">
                         {order.itemsList && order.itemsList.length > 0 ? (
                             order.itemsList.map((item, index) => (
@@ -56,7 +99,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose }: { order: Order | null, is
                     </div>
                 </div>
 
-                <div className="bg-slate-50 p-4 border-t border-slate-200 flex justify-end gap-3">
+                <div className="bg-slate-50 p-4 border-t border-slate-200 flex justify-end gap-3 shrink-0">
                     <button onClick={onClose} className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900">Fechar</button>
                     <button className="px-4 py-2 text-sm font-bold uppercase tracking-widest bg-slate-900 text-white rounded hover:bg-slate-800 shadow-sm">
                         Imprimir Pedido
