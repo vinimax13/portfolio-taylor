@@ -17,7 +17,7 @@ export default function AdminProductsPage() {
     const [formData, setFormData] = useState({
         name: '',
         price: '',
-        category: 'Apparel',
+        category: 'Roupas',
         subCategory: '',
         image: '',
         isAvailable: true,
@@ -79,7 +79,7 @@ export default function AdminProductsPage() {
                 fetchProducts();
                 setIsFormOpen(false);
                 setEditingProduct(null);
-                setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true, sizes: [] });
+                setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', image: '', isAvailable: true, sizes: [] });
             }
         } catch (error) {
             console.error("Failed to save product", error);
@@ -119,7 +119,7 @@ export default function AdminProductsPage() {
                 <button
                     onClick={() => {
                         setEditingProduct(null);
-                        setFormData({ name: '', price: '', category: 'Apparel', subCategory: '', image: '', isAvailable: true, sizes: [] });
+                        setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', image: '', isAvailable: true, sizes: [] });
                         setIsFormOpen(!isFormOpen);
                     }}
                     className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-4 py-2 rounded flex items-center gap-2 font-bold uppercase tracking-widest text-xs shadow-sm"
@@ -136,8 +136,8 @@ export default function AdminProductsPage() {
                                 <input placeholder="Nome do Produto" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
                                 <div className="flex gap-4">
                                     <input type="number" placeholder="Preço" className="w-1/2 bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.price} onChange={e => setFormData({ ...formData, price: e.target.value })} />
-                                    <select className="w-1/2 bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })}>
-                                        <option>Apparel</option><option>Sneakers</option><option>Accessories</option>
+                                    <select className="w-1/2 bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none cursor-pointer" value={formData.category} onChange={e => setFormData({ ...formData, category: e.target.value })}>
+                                        <option>Roupas</option><option>Tênis</option><option>Acessórios</option>
                                     </select>
                                 </div>
                                 <input placeholder="Sub-categoria (ex: Hoodies)" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.subCategory} onChange={e => setFormData({ ...formData, subCategory: e.target.value })} />
