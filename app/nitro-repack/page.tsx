@@ -31,7 +31,7 @@ const ShopSection = ({ products, onProductClick }: { products: Product[], onProd
             <div className="container mx-auto">
                 <div className="flex flex-col lg:flex-row justify-between items-end mb-16 border-b border-white/10 pb-8 gap-8">
                     <div>
-                        <h2 className="text-5xl md:text-7xl font-black tracking-tighter italic mb-2 text-white">LOJA</h2>
+                        <h2 className="text-5xl md:text-7xl font-black tracking-tighter italic mb-2 text-white select-none">LOJA</h2>
                         <p className="text-zinc-400 font-light tracking-wide">Selecionados para a sobrevivência urbana.</p>
                     </div>
 
