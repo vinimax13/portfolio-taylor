@@ -8,14 +8,31 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
+  id        String    @id @default(cuid())
+  email     String    @unique
   name      String?
-  role      Role     @default(USER)
-  address   String?
+  password  String?   // Added for simple auth
+  role      Role      @default(USER)
+  addresses Address[]
   orders    Order[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Address {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id])
+  name         String   // e.g., "Casa", "Trabalho"
+  street       String
+  complement   String?
+  neighborhood String
+  city         String
+  state        String
+  zip          String
+  isDefault    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
 }
 
 model Product {
@@ -45,6 +62,7 @@ model Order {
   status    OrderStatus @default(PENDING)
   total     Float
   items     OrderItem[]
+  address   String?     // Snapshot of address
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
 }
@@ -86,5 +104,6 @@ model HeroSettings {
   heroImage   String
   modelName   String   @default("NITRO REPACKS")
   subtitle    String   @default("Modelo da Ilha do Governador")
+  loginImage  String?  // Added for configurable login screen
   updatedAt   DateTime @updatedAt
 }

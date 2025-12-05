@@ -16,7 +16,7 @@ export async function GET() {
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { heroImage, modelName, subtitle } = body;
+        const { heroImage, modelName, subtitle, loginImage } = body;
 
         // Check if settings exist
         const existingSettings = await prisma.heroSettings.findFirst();
@@ -29,6 +29,7 @@ export async function POST(request: Request) {
                     heroImage,
                     modelName,
                     subtitle,
+                    loginImage
                 }
             });
         } else {
@@ -37,6 +38,7 @@ export async function POST(request: Request) {
                     heroImage: heroImage || '',
                     modelName: modelName || 'NITRO REPACKS',
                     subtitle: subtitle || 'Modelo da Ilha do Governador',
+                    loginImage: loginImage || ''
                 }
             });
         }

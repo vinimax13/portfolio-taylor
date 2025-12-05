@@ -23,7 +23,11 @@ export const NitroLogo = () => (
     </div>
 );
 
+import { useAuth } from '@/context/AuthContext';
+
 export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsCartOpen: (isOpen: boolean) => void }) => {
+    const { user, logout } = useAuth();
+
     return (
         <motion.nav
             initial={{ y: -100 }}
@@ -35,37 +39,50 @@ export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsC
             </Link>
 
             <div className="flex items-center gap-6 pt-2">
-                {/* TODO: Replace with actual role-based check */}
-                {true && (
+                {user?.role === 'ADMIN' && (
                     <Link href="/admin" className="text-zinc-400 hover:text-[#6d28d9] transition-colors" title="Admin Panel">
                         <Lock className="w-5 h-5" />
                     </Link>
                 )}
 
-                <DropdownMenu modal={false}>
-                    <DropdownMenuTrigger className="outline-none">
-                        <User className="w-6 h-6 text-white hover:text-[#8b5cf6] transition-colors cursor-pointer" />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent className="bg-zinc-900 border-zinc-800 text-white mr-6">
-                        <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
-                        <DropdownMenuSeparator className="bg-zinc-800" />
-                        <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
-                            <Link href="/account/orders" className="flex items-center gap-2">
-                                <Package className="w-4 h-4" /> Meus Pedidos
-                            </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
-                            <Link href="/account/addresses" className="flex items-center gap-2">
-                                <MapPin className="w-4 h-4" /> Endereços
-                            </Link>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer text-red-500 focus:text-red-500" asChild>
-                            <Link href="/login" className="flex items-center gap-2">
-                                <LogOut className="w-4 h-4" /> Sair
-                            </Link>
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
+                {user ? (
+                    <DropdownMenu modal={false}>
+                        <DropdownMenuTrigger className="outline-none">
+                            <User className="w-6 h-6 text-white hover:text-[#8b5cf6] transition-colors cursor-pointer" />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent className="bg-zinc-900 border-zinc-800 text-white mr-6">
+                            <DropdownMenuLabel>
+                                <div className="flex flex-col">
+                                    <span>Minha Conta</span>
+                                    <span className="text-xs text-zinc-500 font-normal">{user.name}</span>
+                                </div>
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator className="bg-zinc-800" />
+                            <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
+                                <Link href="/account/orders" className="flex items-center gap-2">
+                                    <Package className="w-4 h-4" /> Meus Pedidos
+                                </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
+                                <Link href="/account/addresses" className="flex items-center gap-2">
+                                    <MapPin className="w-4 h-4" /> Endereços
+                                </Link>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                                className="focus:bg-zinc-800 cursor-pointer text-red-500 focus:text-red-500"
+                                onClick={logout}
+                            >
+                                <div className="flex items-center gap-2 w-full">
+                                    <LogOut className="w-4 h-4" /> Sair
+                                </div>
+                            </DropdownMenuItem>
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                ) : (
+                    <Link href="/login" className="text-sm font-bold uppercase tracking-widest hover:text-[#8b5cf6] transition-colors">
+                        Login
+                    </Link>
+                )}
 
                 <div className="relative cursor-pointer group" onClick={() => setIsCartOpen(true)}>
                     <ShoppingBag className="w-6 h-6 text-white group-hover:text-[#8b5cf6] transition-colors drop-shadow-md" />

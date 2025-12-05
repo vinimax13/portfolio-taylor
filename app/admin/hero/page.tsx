@@ -10,6 +10,7 @@ interface HeroSettings {
     heroImage: string;
     modelName: string;
     subtitle: string;
+    loginImage?: string;
 }
 
 interface GalleryImage {
@@ -23,11 +24,13 @@ export default function AdminHeroPage() {
     const [heroSettings, setHeroSettings] = useState<HeroSettings>({
         heroImage: '',
         modelName: 'NITRO REPACKS',
-        subtitle: 'Modelo da Ilha do Governador'
+        subtitle: 'Modelo da Ilha do Governador',
+        loginImage: ''
     });
     const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
     const [form, setForm] = useState(heroSettings);
     const [isGalleryOpen, setIsGalleryOpen] = useState(false);
+    const [activeField, setActiveField] = useState<'heroImage' | 'loginImage'>('heroImage');
 
     useEffect(() => {
         fetch('/api/hero')
@@ -57,16 +60,21 @@ export default function AdminHeroPage() {
         reader.onerror = error => reject(error);
     });
 
-    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'heroImage' | 'loginImage') => {
         const file = e.target.files?.[0];
         if (file) {
             try {
                 const base64 = await toBase64(file);
-                setForm({ ...form, heroImage: base64 });
+                setForm({ ...form, [field]: base64 });
             } catch (error) {
                 toast.error("Erro ao processar imagem.");
             }
         }
+    };
+
+    const openGallery = (field: 'heroImage' | 'loginImage') => {
+        setActiveField(field);
+        setIsGalleryOpen(true);
     };
 
     const handleSave = async () => {
@@ -117,7 +125,7 @@ export default function AdminHeroPage() {
                     </div>
 
                     <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
-                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Imagem de Fundo</h3>
+                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Imagem de Fundo (Hero)</h3>
 
                         <div className="aspect-video bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
                             {form.heroImage ? (
@@ -129,10 +137,35 @@ export default function AdminHeroPage() {
                             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
                                 <label className="cursor-pointer bg-white text-slate-900 px-4 py-2 rounded font-bold text-xs uppercase hover:bg-slate-200 transition-colors">
                                     Upload
-                                    <input type="file" className="hidden" onChange={handleImageUpload} />
+                                    <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'heroImage')} />
                                 </label>
                                 <button
-                                    onClick={() => setIsGalleryOpen(true)}
+                                    onClick={() => openGallery('heroImage')}
+                                    className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
+                                >
+                                    Galeria
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Imagem de Login</h3>
+
+                        <div className="aspect-video bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
+                            {form.loginImage ? (
+                                <img src={form.loginImage} className="w-full h-full object-cover" alt="Login Preview" />
+                            ) : (
+                                <div className="flex items-center justify-center h-full text-slate-400">Sem imagem selecionada</div>
+                            )}
+
+                            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <label className="cursor-pointer bg-white text-slate-900 px-4 py-2 rounded font-bold text-xs uppercase hover:bg-slate-200 transition-colors">
+                                    Upload
+                                    <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'loginImage')} />
+                                </label>
+                                <button
+                                    onClick={() => openGallery('loginImage')}
                                     className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
                                 >
                                     Galeria
@@ -166,7 +199,7 @@ export default function AdminHeroPage() {
                                             key={idx}
                                             className="aspect-[3/4] rounded overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#6d28d9] relative group"
                                             onClick={() => {
-                                                setForm({ ...form, heroImage: img.src });
+                                                setForm({ ...form, [activeField]: img.src });
                                                 setIsGalleryOpen(false);
                                             }}
                                         >

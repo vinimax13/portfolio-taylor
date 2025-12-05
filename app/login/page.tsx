@@ -7,24 +7,48 @@ import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { NitroLogo } from '@/components/layout/Navbar';
 
+import { useAuth } from '@/context/AuthContext';
+
 export default function LoginPage() {
     const router = useRouter();
+    const { login } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
+    const [loginImage, setLoginImage] = useState("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
     const [formData, setFormData] = useState({
         email: '',
         password: ''
     });
 
+    React.useEffect(() => {
+        // Fetch login image from hero settings
+        fetch('/api/hero').then(res => res.json()).then(data => {
+            if (data.loginImage) setLoginImage(data.loginImage);
+        }).catch(err => console.error(err));
+    }, []);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         setIsLoading(true);
 
-        // Simulate API call
-        setTimeout(() => {
+        try {
+            const res = await fetch('/api/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(formData)
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                toast.error(data.error || 'Erro ao fazer login');
+                setIsLoading(false);
+                return;
+            }
+
+            login(data);
+        } catch (error) {
+            toast.error('Erro de conexão');
             setIsLoading(false);
-            toast.success("Login realizado com sucesso!");
-            router.push('/nitro-repack');
-        }, 1500);
+        }
     };
 
     return (
@@ -33,7 +57,7 @@ export default function LoginPage() {
             <div className="hidden lg:block w-1/2 h-full relative overflow-hidden">
                 <div className="absolute inset-0 bg-black/30 z-10" />
                 <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop"
+                    src={loginImage}
                     alt="Login Cover"
                     className="w-full h-full object-cover"
                 />
