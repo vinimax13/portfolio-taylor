@@ -10,13 +10,13 @@ import { Product, formatCurrency } from '@/app/data';
 import { useRouter } from 'next/navigation';
 
 const ShopSection = ({ products, onProductClick }: { products: Product[], onProductClick: (product: Product) => void }) => {
-    const [filter, setFilter] = useState('All');
+    const [filter, setFilter] = useState('Todos');
     const [sort, setSort] = useState('featured');
     const [search, setSearch] = useState('');
 
     const filteredProducts = useMemo(() => {
         let result = products;
-        if (filter !== 'All') result = result.filter(p => p.category === filter);
+        if (filter !== 'Todos') result = result.filter(p => p.category === filter);
         if (search) result = result.filter(p => p.name.toLowerCase().includes(search.toLowerCase()));
         return [...result].sort((a, b) => {
             if (sort === 'price-asc') return a.price - b.price;
@@ -63,16 +63,16 @@ const ShopSection = ({ products, onProductClick }: { products: Product[], onProd
                 </div>
 
                 <div className="flex gap-2 mb-12 overflow-x-auto pb-4 scrollbar-hide">
-                    {['All', 'Apparel', 'Sneakers', 'Accessories'].map((cat) => (
+                    {['Todos', 'Roupas', 'Tênis', 'Acessórios'].map((cat) => (
                         <button
                             key={cat}
                             onClick={() => setFilter(cat)}
-                            className={`text-xs font-bold uppercase tracking-widest px-6 py-3 border transition-all whitespace-nowrap ${filter === cat
+                            className={`text-xs font-bold uppercase tracking-widest px-6 py-3 border transition-all whitespace-nowrap cursor-pointer ${filter === cat
                                 ? 'bg-white text-black border-white'
                                 : 'text-zinc-500 hover:text-white border-zinc-800 hover:border-zinc-600 bg-transparent'
                                 }`}
                         >
-                            {cat === 'All' ? 'Tudo' : cat}
+                            {cat}
                         </button>
                     ))}
                 </div>
@@ -126,7 +126,7 @@ const ShopSection = ({ products, onProductClick }: { products: Product[], onProd
                             <div className="col-span-full flex flex-col items-center justify-center py-20 text-zinc-500">
                                 <Search className="w-12 h-12 mb-4 opacity-50" />
                                 <p>Nenhum produto encontrado.</p>
-                                <button onClick={() => { setFilter('All'); setSearch(''); }} className="mt-4 text-[#8b5cf6] underline">Limpar filtros</button>
+                                <button onClick={() => { setFilter('Todos'); setSearch(''); }} className="mt-4 text-[#8b5cf6] underline cursor-pointer">Limpar filtros</button>
                             </div>
                         )}
                     </AnimatePresence>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Menu, Lock, Zap, User } from 'lucide-react';
+import { ShoppingBag, Menu, Lock, Zap, User, Package, MapPin, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import {
     DropdownMenu,
@@ -42,7 +42,7 @@ export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsC
                     </Link>
                 )}
 
-                <DropdownMenu>
+                <DropdownMenu modal={false}>
                     <DropdownMenuTrigger className="outline-none">
                         <User className="w-6 h-6 text-white hover:text-[#8b5cf6] transition-colors cursor-pointer" />
                     </DropdownMenuTrigger>
@@ -50,13 +50,19 @@ export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsC
                         <DropdownMenuLabel>Minha Conta</DropdownMenuLabel>
                         <DropdownMenuSeparator className="bg-zinc-800" />
                         <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
-                            <Link href="/account/orders">Meus Pedidos</Link>
+                            <Link href="/account/orders" className="flex items-center gap-2">
+                                <Package className="w-4 h-4" /> Meus Pedidos
+                            </Link>
                         </DropdownMenuItem>
                         <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
-                            <Link href="/account/addresses">Endereços</Link>
+                            <Link href="/account/addresses" className="flex items-center gap-2">
+                                <MapPin className="w-4 h-4" /> Endereços
+                            </Link>
                         </DropdownMenuItem>
-                        <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer text-red-500" asChild>
-                            <Link href="/login">Sair</Link>
+                        <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer text-red-500 focus:text-red-500" asChild>
+                            <Link href="/login" className="flex items-center gap-2">
+                                <LogOut className="w-4 h-4" /> Sair
+                            </Link>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>
