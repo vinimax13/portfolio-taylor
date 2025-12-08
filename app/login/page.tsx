@@ -13,7 +13,7 @@ export default function LoginPage() {
     const router = useRouter();
     const { login } = useAuth();
     const [isLoading, setIsLoading] = useState(false);
-    const [loginImage, setLoginImage] = useState("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+    const [loginImage, setLoginImage] = useState<string | null>(null);
     const [formData, setFormData] = useState({
         email: '',
         password: ''
@@ -21,9 +21,19 @@ export default function LoginPage() {
 
     React.useEffect(() => {
         // Fetch login image from hero settings
-        fetch('/api/hero').then(res => res.json()).then(data => {
-            if (data.loginImage) setLoginImage(data.loginImage);
-        }).catch(err => console.error(err));
+        fetch('/api/hero')
+            .then(res => res.json())
+            .then(data => {
+                if (data.loginImage) {
+                    setLoginImage(data.loginImage);
+                } else {
+                    setLoginImage("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                setLoginImage("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+            });
     }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
@@ -41,13 +51,15 @@ export default function LoginPage() {
     return (
         <div className="h-screen flex bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white overflow-hidden">
             {/* Image Section - Hidden on mobile */}
-            <div className="hidden lg:block w-1/2 h-full relative overflow-hidden">
+            <div className="hidden lg:block w-1/2 h-full relative overflow-hidden bg-zinc-900">
                 <div className="absolute inset-0 bg-black/30 z-10" />
-                <img
-                    src={loginImage}
-                    alt="Login Cover"
-                    className="w-full h-full object-cover"
-                />
+                {loginImage && (
+                    <img
+                        src={loginImage}
+                        alt="Login Cover"
+                        className="w-full h-full object-cover animate-in fade-in duration-700"
+                    />
+                )}
                 <div className="absolute bottom-12 left-12 z-20">
                     <h2 className="text-4xl font-black italic tracking-tighter text-white mb-2">BEM-VINDO DE VOLTA</h2>
                     <p className="text-zinc-300 font-light tracking-widest uppercase text-sm">Acesse sua conta para gerenciar pedidos.</p>
