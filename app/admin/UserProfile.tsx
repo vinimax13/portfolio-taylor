@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { SidebarMenu, SidebarMenuItem, SidebarMenuButton } from "@/components/ui/sidebar";
 
+import { useAuth } from "@/context/AuthContext";
+
 export function UserProfile() {
-    // Mock user data since API is not available yet
-    const user = {
-        name: "Admin User",
-        email: "admin@example.com"
-    };
+    const { user, logout } = useAuth();
+
+    if (!user) return null;
 
     return (
         <SidebarMenu>
@@ -33,21 +33,23 @@ export function UserProfile() {
                                     {user.name.slice(0, 2).toUpperCase()}
                                 </AvatarFallback>
                             </Avatar>
-                            <div className="grid flex-1 text-left text-sm leading-tight">
+                            <div className="grid flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
                                 <span className="truncate font-semibold">{user.name}</span>
                                 <span className="truncate text-xs">{user.email}</span>
                             </div>
-                            <ChevronsUpDown className="ml-auto size-4" />
+                            <ChevronsUpDown className="ml-auto size-4 group-data-[collapsible=icon]:hidden" />
                         </SidebarMenuButton>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                         className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg bg-white border border-slate-200 text-slate-900 shadow-lg"
+                        side="bottom"
+                        align="end"
+                        sideOffset={4}
                     >
                         <DropdownMenuLabel className="p-0 font-normal">
                             <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                                 <Avatar className="h-8 w-8 rounded-lg">
-                                    <AvatarImage src="/images/avatars/01.png" alt={user.name} />
-                                    <AvatarFallback className="rounded-lg">
+                                    <AvatarFallback className="rounded-lg bg-[#6d28d9] text-white font-bold">
                                         {user.name.slice(0, 2).toUpperCase()}
                                     </AvatarFallback>
                                 </Avatar>
@@ -58,9 +60,12 @@ export function UserProfile() {
                             </div>
                         </DropdownMenuLabel>
                         <DropdownMenuSeparator />
-                        <DropdownMenuItem className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50">
+                        <DropdownMenuItem
+                            onClick={logout}
+                            className="cursor-pointer text-red-600 focus:text-red-600 focus:bg-red-50"
+                        >
                             <LogOut className="mr-2 h-4 w-4" />
-                            <span>Log out</span>
+                            <span>Sair da Conta</span>
                         </DropdownMenuItem>
                     </DropdownMenuContent>
                 </DropdownMenu>

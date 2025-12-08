@@ -97,11 +97,11 @@ export function SidebarContent({ className, children }: { className?: string; ch
     return <div className={cn("flex-1 overflow-auto p-2", className)}>{children}</div>;
 }
 
-export function SidebarGroup({ title, children }: { title: string; children?: React.ReactNode }) {
+export function SidebarGroup({ title, children, className }: { title: string; children?: React.ReactNode; className?: string }) {
     const ctx = React.useContext(SidebarContext)!;
     const isLight = ctx.appearance === "light";
     return (
-        <div className="mb-4">
+        <div className={cn("mb-4", className)}>
             <div className={cn("px-2 pb-1 text-[11px] font-medium uppercase text-slate-400 transition-opacity", !isLight && "dark:text-slate-500", ctx.collapsed && "pointer-events-none -translate-y-3 opacity-0")}>{title}</div>
             <div className="space-y-1">{children}</div>
         </div>
