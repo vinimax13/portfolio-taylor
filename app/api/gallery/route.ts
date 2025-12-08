@@ -15,13 +15,27 @@ export async function GET() {
     }
 }
 
+import { uploadToCloudinary } from '@/lib/cloudinary';
+
+// ...
+
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { src, title, description } = body;
+        let { src, title, description } = body;
 
         if (!src || !title) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+        }
+
+        // Upload to Cloudinary if base64
+        if (src.startsWith('data:image')) {
+            const uploadRes = await uploadToCloudinary(src, 'nitro-gallery');
+            if (uploadRes.success) {
+                src = uploadRes.url;
+            } else {
+                return NextResponse.json({ error: 'Failed to upload image to Cloudinary' }, { status: 500 });
+            }
         }
 
         const image = await prisma.galleryImage.create({
@@ -33,7 +47,8 @@ export async function POST(request: Request) {
         });
 
         return NextResponse.json(image);
-    } catch (_) {
+    } catch (error) {
+        console.error("Error creating gallery image:", error);
         return NextResponse.json({ error: 'Error creating image' }, { status: 500 });
     }
 }

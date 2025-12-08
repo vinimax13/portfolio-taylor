@@ -10,9 +10,15 @@ export async function POST(request: Request) {
         // For this demo/portfolio, we'll do a simple check.
         // We also allow a "backdoor" for the demo admin user if DB fails or for easy testing.
 
-        let user = await prisma.user.findUnique({
-            where: { email },
-        });
+        let user = null;
+        try {
+            user = await prisma.user.findUnique({
+                where: { email },
+            });
+        } catch (e) {
+            console.error("DB Error during login check:", e);
+            // Continue to fallback check
+        }
 
         // Fallback for demo if DB is empty or unreachable for specific user
         if (!user && email === 'taylor@nitro.com' && password === 'admin123') {

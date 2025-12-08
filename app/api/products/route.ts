@@ -34,14 +34,38 @@ export async function GET(request: Request) {
     }
 }
 
+import { uploadToCloudinary } from '@/lib/cloudinary';
+
+// ...
+
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { name, description, price, category, subCategory, brand, image, images, sizes, colors, stock, isAvailable, featured } = body;
+        let { name, description, price, category, subCategory, brand, image, images, sizes, colors, stock, isAvailable, featured } = body;
 
         // Basic validation
         if (!name || !price || !category || !image) {
             return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+        }
+
+        // Upload main image
+        if (image && image.startsWith('data:image')) {
+            const uploadRes = await uploadToCloudinary(image, 'nitro-products');
+            if (uploadRes.success) {
+                image = uploadRes.url;
+            }
+        }
+
+        // Upload additional images
+        if (images && Array.isArray(images)) {
+            const uploadedImages = await Promise.all(images.map(async (img: string) => {
+                if (img.startsWith('data:image')) {
+                    const res = await uploadToCloudinary(img, 'nitro-products');
+                    return res.success ? res.url : img;
+                }
+                return img;
+            }));
+            images = uploadedImages;
         }
 
         const product = await prisma.product.create({

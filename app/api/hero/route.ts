@@ -13,10 +13,30 @@ export async function GET() {
     }
 }
 
+import { uploadToCloudinary } from '@/lib/cloudinary';
+
+// ...
+
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { heroImage, modelName, subtitle, loginImage } = body;
+        let { heroImage, modelName, subtitle, loginImage } = body;
+
+        // Upload heroImage if it's base64
+        if (heroImage && heroImage.startsWith('data:image')) {
+            const uploadRes = await uploadToCloudinary(heroImage, 'nitro-hero');
+            if (uploadRes.success) {
+                heroImage = uploadRes.url;
+            }
+        }
+
+        // Upload loginImage if it's base64
+        if (loginImage && loginImage.startsWith('data:image')) {
+            const uploadRes = await uploadToCloudinary(loginImage, 'nitro-hero');
+            if (uploadRes.success) {
+                loginImage = uploadRes.url;
+            }
+        }
 
         // Check if settings exist
         const existingSettings = await prisma.heroSettings.findFirst();

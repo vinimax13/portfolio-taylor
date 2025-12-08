@@ -53,19 +53,18 @@ export default function AdminHeroPage() {
             .catch(err => console.error("Failed to fetch gallery images", err));
     }, []);
 
-    const toBase64 = (file: File) => new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = error => reject(error);
-    });
+    import { compressImage } from '@/lib/imageUtils';
+
+    // ...
 
     const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'heroImage' | 'loginImage') => {
         const file = e.target.files?.[0];
         if (file) {
             try {
-                const base64 = await toBase64(file);
+                toast.info("Otimizando imagem...");
+                const base64 = await compressImage(file);
                 setForm({ ...form, [field]: base64 });
+                toast.success("Imagem otimizada com sucesso!");
             } catch (error) {
                 toast.error("Erro ao processar imagem.");
             }

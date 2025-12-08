@@ -30,18 +30,16 @@ export default function AdminGalleryPage() {
             .finally(() => setIsLoading(false));
     }, []);
 
-    const toBase64 = (file: File) => new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = error => reject(error);
-    });
+    import { compressImage } from '@/lib/imageUtils';
+
+    // ...
 
     const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
             try {
-                const base64 = await toBase64(file);
+                toast.info("Otimizando imagem...");
+                const base64 = await compressImage(file);
                 const response = await fetch('/api/gallery', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -207,8 +205,10 @@ export default function AdminGalleryPage() {
                                             <input type="file" className="hidden" onChange={async (e) => {
                                                 const file = e.target.files?.[0];
                                                 if (file) {
-                                                    const base64 = await toBase64(file);
+                                                    toast.info("Otimizando imagem...");
+                                                    const base64 = await compressImage(file);
                                                     setEditForm({ ...editForm, src: base64 });
+                                                    toast.success("Imagem otimizada!");
                                                 }
                                             }} />
                                         </label>
