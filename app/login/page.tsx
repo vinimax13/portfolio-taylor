@@ -31,22 +31,9 @@ export default function LoginPage() {
         setIsLoading(true);
 
         try {
-            const res = await fetch('/api/auth/login', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            });
-            const data = await res.json();
-
-            if (!res.ok) {
-                toast.error(data.error || 'Erro ao fazer login');
-                setIsLoading(false);
-                return;
-            }
-
-            login(data);
+            await login(formData.email, formData.password);
         } catch (error) {
-            toast.error('Erro de conexão');
+            // Error handling is done in AuthContext
             setIsLoading(false);
         }
     };

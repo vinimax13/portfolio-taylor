@@ -1,14 +1,15 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import jwt from 'jsonwebtoken';
+import { cookies } from 'next/headers';
+
+const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-jwt-key';
+const REFRESH_SECRET = process.env.REFRESH_SECRET || 'super-secret-refresh-key';
 
 export async function POST(request: Request) {
     try {
         const body = await request.json();
         const { email, password } = body;
-
-        // In a real app, you would hash the password and compare.
-        // For this demo/portfolio, we'll do a simple check.
-        // We also allow a "backdoor" for the demo admin user if DB fails or for easy testing.
 
         let user = null;
         try {
@@ -17,16 +18,26 @@ export async function POST(request: Request) {
             });
         } catch (e) {
             console.error("DB Error during login check:", e);
-            // Continue to fallback check
         }
 
         // Fallback for demo if DB is empty or unreachable for specific user
         if (!user && email === 'taylor@nitro.com' && password === 'admin123') {
+            // For demo user without DB, we can't really use refresh tokens properly
+            // So we'll just return a mock access token
+            const accessToken = jwt.sign(
+                { userId: 'demo-admin-id', email: 'taylor@nitro.com', role: 'ADMIN' },
+                JWT_SECRET,
+                { expiresIn: '15m' }
+            );
+
             return NextResponse.json({
-                id: 'demo-admin-id',
-                email: 'taylor@nitro.com',
-                name: 'Taylor Admin',
-                role: 'ADMIN'
+                accessToken,
+                user: {
+                    id: 'demo-admin-id',
+                    email: 'taylor@nitro.com',
+                    name: 'Taylor Admin',
+                    role: 'ADMIN'
+                }
             });
         }
 
@@ -34,19 +45,50 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: 'Usuário não encontrado' }, { status: 404 });
         }
 
-        // Simple password check (INSECURE for production, but requested for portfolio demo)
         if (user.password && user.password !== password) {
             return NextResponse.json({ error: 'Senha incorreta' }, { status: 401 });
         }
 
-        // If user has no password set (legacy users), allow login? Or maybe require password setup.
-        // For now, let's assume if they have a password field, we check it.
+        // Generate Tokens
+        const accessToken = jwt.sign(
+            { userId: user.id, email: user.email, role: user.role },
+            JWT_SECRET,
+            { expiresIn: '15m' }
+        );
+
+        const refreshToken = jwt.sign(
+            { userId: user.id },
+            REFRESH_SECRET,
+            { expiresIn: '30d' }
+        );
+
+        // Save Refresh Token to DB
+        await prisma.refreshToken.create({
+            data: {
+                token: refreshToken,
+                userId: user.id,
+                expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // 30 days
+            }
+        });
+
+        // Set HttpOnly Cookie
+        const cookieStore = await cookies();
+        cookieStore.set('refresh_token', refreshToken, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'strict',
+            path: '/',
+            maxAge: 30 * 24 * 60 * 60 // 30 days in seconds
+        });
 
         return NextResponse.json({
-            id: user.id,
-            email: user.email,
-            name: user.name,
-            role: user.role
+            accessToken,
+            user: {
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                role: user.role
+            }
         });
 
     } catch (error) {
