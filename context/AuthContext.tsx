@@ -26,13 +26,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const router = useRouter();
 
     useEffect(() => {
-        const storedUser = localStorage.getItem('nitro_user');
-        if (storedUser) {
+        const storedData = localStorage.getItem('nitro_user_session');
+        if (storedData) {
             try {
-                setUser(JSON.parse(storedUser));
+                const { user, expiry } = JSON.parse(storedData);
+
+                if (Date.now() > expiry) {
+                    // Session expired
+                    localStorage.removeItem('nitro_user_session');
+                    toast.info("Sua sessão expirou. Por favor, faça login novamente.");
+                } else {
+                    setUser(user);
+                }
             } catch (e) {
-                console.error("Failed to parse stored user", e);
-                localStorage.removeItem('nitro_user');
+                console.error("Failed to parse stored session", e);
+                localStorage.removeItem('nitro_user_session');
             }
         }
         setIsLoading(false);
@@ -40,7 +48,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const login = (userData: User) => {
         setUser(userData);
-        localStorage.setItem('nitro_user', JSON.stringify(userData));
+        // Set session expiry to 8 hours
+        const expiry = Date.now() + 8 * 60 * 60 * 1000;
+        localStorage.setItem('nitro_user_session', JSON.stringify({ user: userData, expiry }));
+
         toast.success(`Bem-vindo de volta, ${userData.name}!`);
         if (userData.role === 'ADMIN') {
             router.push('/admin');
@@ -51,7 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const logout = () => {
         setUser(null);
-        localStorage.removeItem('nitro_user');
+        localStorage.removeItem('nitro_user_session');
         toast.info("Você saiu da sua conta.");
         router.push('/login');
     };
