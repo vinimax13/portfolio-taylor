@@ -34,19 +34,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 // We'll create a dedicated /me endpoint or just use refresh to get the user
                 // For now, let's use the refresh endpoint which returns a new access token
                 // But we need to decode it to get user info, or have a /me endpoint.
-                // Let's assume refresh returns the token, and we can decode it or fetch /me.
-
-                // Actually, let's just try to hit a protected route or a specific /auth/me route
-                // But since we don't have /auth/me yet, let's use the refresh token flow.
-                // If refresh succeeds, we have a valid session.
-
-                // Wait, the refresh endpoint returns { accessToken }. 
-                // We need to decode it to get the user.
-                // Let's add a simple function to decode JWT client-side for display purposes
-                // OR better, let's make a /api/auth/me endpoint.
+                // Let's assume refresh returns the token, and we can decode it to get the user.
 
                 // For simplicity in this step, let's try to refresh.
-                const { data } = await api.post('/api/auth/refresh');
+                const { data } = await api.post('/auth/refresh');
                 const accessToken = data.accessToken;
 
                 // Decode token payload (simple base64 decode)
@@ -75,7 +66,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const login = async (email: string, password: string) => {
         try {
-            const { data } = await api.post('/api/auth/login', { email, password });
+            const { data } = await api.post('/auth/login', { email, password });
 
             const { accessToken, user } = data;
 
@@ -98,7 +89,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const logout = async () => {
         try {
-            await api.post('/api/auth/logout');
+            await api.post('/auth/logout');
         } catch (error) {
             console.error("Logout error", error);
         }
