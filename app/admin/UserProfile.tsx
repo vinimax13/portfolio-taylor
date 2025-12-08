@@ -42,7 +42,7 @@ export function UserProfile() {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent
                         className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg bg-white border border-slate-200 text-slate-900 shadow-lg"
-                        side="bottom"
+                        side="top"
                         align="end"
                         sideOffset={4}
                     >
