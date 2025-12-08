@@ -6,9 +6,31 @@ import { AdminSidebar, AdminMenu } from "./components/AdminSidebar";
 import HeaderPad from "./HeaderPad";
 import "./admin.css";
 
+import { useAuth } from "@/context/AuthContext";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
 function AdminLayoutContent({ children }: { children: React.ReactNode }) {
     const sidebar = React.useContext(SidebarContext);
     const collapsed = sidebar?.collapsed;
+    const { user, isLoading } = useAuth();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!isLoading) {
+            if (!user || user.role !== 'ADMIN') {
+                router.push('/login');
+            }
+        }
+    }, [user, isLoading, router]);
+
+    if (isLoading) {
+        return <div className="min-h-screen flex items-center justify-center bg-slate-50">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
+        </div>;
+    }
+
+    if (!user || user.role !== 'ADMIN') return null;
 
     return (
         <div className="flex min-h-screen bg-slate-50 w-full">
