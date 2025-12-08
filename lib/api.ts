@@ -14,6 +14,11 @@ api.interceptors.response.use(
 
         // If error is 401 and we haven't retried yet
         if (error.response?.status === 401 && !originalRequest._retry) {
+            // Prevent infinite loop: if the failed request was already a refresh attempt, don't retry
+            if (originalRequest.url?.includes('/auth/refresh')) {
+                return Promise.reject(error);
+            }
+
             originalRequest._retry = true;
 
             try {
@@ -25,7 +30,10 @@ api.interceptors.response.use(
                 return api(originalRequest);
             } catch (refreshError) {
                 // If refresh fails, redirect to login
-                window.location.href = '/login';
+                // Prevent infinite loop: don't redirect if already on login page
+                if (typeof window !== 'undefined' && window.location.pathname !== '/login') {
+                    window.location.href = '/login';
+                }
                 return Promise.reject(refreshError);
             }
         }
