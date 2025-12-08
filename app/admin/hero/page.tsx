@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { compressImage } from '@/lib/imageUtils';
 
 interface HeroSettings {
     id?: string;
@@ -53,7 +54,7 @@ export default function AdminHeroPage() {
             .catch(err => console.error("Failed to fetch gallery images", err));
     }, []);
 
-    import { compressImage } from '@/lib/imageUtils';
+
 
     // ...
 

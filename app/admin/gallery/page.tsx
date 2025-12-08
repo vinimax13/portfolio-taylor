@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Upload, Users, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
+import { compressImage } from '@/lib/imageUtils';
 
 interface GalleryImage {
     id: string;
@@ -30,7 +31,7 @@ export default function AdminGalleryPage() {
             .finally(() => setIsLoading(false));
     }, []);
 
-    import { compressImage } from '@/lib/imageUtils';
+
 
     // ...
 
