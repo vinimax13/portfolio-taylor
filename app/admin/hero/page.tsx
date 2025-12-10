@@ -252,26 +252,28 @@ export default function AdminHeroPage() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[80vh] overflow-hidden flex flex-col"
+                            className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[80vh] overflow-hidden"
                         >
                             <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                                 <h3 className="font-bold text-slate-900 uppercase tracking-widest">Selecionar da Galeria</h3>
                                 <button onClick={() => setIsGalleryOpen(false)} className="cursor-pointer"><X className="w-5 h-5 text-slate-400 hover:text-slate-900" /></button>
                             </div>
-                            <div className="p-6 overflow-y-auto grid grid-cols-2 md:grid-cols-4 gap-4">
-                                {galleryImages.map((img, idx) => (
-                                    <div
-                                        key={idx}
-                                        className="aspect-[3/4] rounded overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#6d28d9] relative group"
-                                        onClick={() => {
-                                            setForm({ ...form, [activeField]: img.src });
-                                            setIsGalleryOpen(false);
-                                        }}
-                                    >
-                                        <img src={img.src} className="w-full h-full object-cover" alt={img.title} />
-                                        <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
-                                    </div>
-                                ))}
+                            <div className="p-6 overflow-y-auto max-h-[60vh]">
+                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                    {galleryImages.map((img, idx) => (
+                                        <div
+                                            key={idx}
+                                            className="aspect-[3/4] rounded overflow-hidden cursor-pointer border-2 border-transparent hover:border-[#6d28d9] relative group"
+                                            onClick={() => {
+                                                setForm({ ...form, [activeField]: img.src });
+                                                setIsGalleryOpen(false);
+                                            }}
+                                        >
+                                            <img src={img.src} className="w-full h-full object-cover" alt={img.title} />
+                                            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
                         </motion.div>
                     </div>
