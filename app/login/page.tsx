@@ -101,7 +101,7 @@ export default function LoginPage() {
                             <div className="space-y-2">
                                 <div className="flex justify-between items-center">
                                     <label className="text-xs font-bold uppercase tracking-widest text-zinc-500">Senha</label>
-                                    <Link href="#" className="text-xs text-[#6d28d9] hover:text-[#8b5cf6] transition-colors">Esqueceu a senha?</Link>
+                                    <Link href="/forgot-password" className="text-xs text-[#6d28d9] hover:text-[#8b5cf6] transition-colors">Esqueceu a senha?</Link>
                                 </div>
                                 <div className="relative">
                                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />

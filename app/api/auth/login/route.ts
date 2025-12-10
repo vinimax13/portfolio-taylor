@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import jwt from 'jsonwebtoken';
 import { cookies } from 'next/headers';
+import bcrypt from 'bcryptjs';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-jwt-key';
 const REFRESH_SECRET = process.env.REFRESH_SECRET || 'super-secret-refresh-key';
@@ -45,7 +46,12 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: 'Usuário não encontrado' }, { status: 404 });
         }
 
-        if (user.password && user.password !== password) {
+        // Compare password using bcrypt
+        const isPasswordValid = user.password
+            ? await bcrypt.compare(password, user.password)
+            : false;
+
+        if (!isPasswordValid) {
             return NextResponse.json({ error: 'Senha incorreta' }, { status: 401 });
         }
 

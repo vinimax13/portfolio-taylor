@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Mail, Lock, User, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -10,12 +10,30 @@ import { NitroLogo } from '@/components/layout/Navbar';
 export default function RegisterPage() {
     const router = useRouter();
     const [isLoading, setIsLoading] = useState(false);
+    const [registerImage, setRegisterImage] = useState<string | null>(null);
     const [formData, setFormData] = useState({
         name: '',
         email: '',
         password: '',
         confirmPassword: ''
     });
+
+    useEffect(() => {
+        // Fetch register image from hero settings
+        fetch('/api/hero')
+            .then(res => res.json())
+            .then(data => {
+                if (data.registerImage) {
+                    setRegisterImage(data.registerImage);
+                } else {
+                    setRegisterImage("https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1887&auto=format&fit=crop");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                setRegisterImage("https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1887&auto=format&fit=crop");
+            });
+    }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -25,26 +43,52 @@ export default function RegisterPage() {
             return;
         }
 
+        if (formData.password.length < 6) {
+            toast.error("A senha deve ter pelo menos 6 caracteres.");
+            return;
+        }
+
         setIsLoading(true);
 
-        // Simulate API call
-        setTimeout(() => {
+        try {
+            const response = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: formData.name,
+                    email: formData.email,
+                    password: formData.password
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                toast.success("Conta criada com sucesso!");
+                router.push('/login');
+            } else {
+                toast.error(data.error || "Erro ao criar conta");
+            }
+        } catch (error) {
+            console.error(error);
+            toast.error("Erro ao conectar com servidor");
+        } finally {
             setIsLoading(false);
-            toast.success("Conta criada com sucesso!");
-            router.push('/login');
-        }, 1500);
+        }
     };
 
     return (
         <div className="h-screen flex bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white overflow-hidden">
             {/* Image Section - Hidden on mobile */}
-            <div className="hidden lg:block w-1/2 h-full relative overflow-hidden">
+            <div className="hidden lg:block w-1/2 h-full relative overflow-hidden bg-zinc-900">
                 <div className="absolute inset-0 bg-black/30 z-10" />
-                <img
-                    src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=1887&auto=format&fit=crop"
-                    alt="Register Cover"
-                    className="w-full h-full object-cover"
-                />
+                {registerImage && (
+                    <img
+                        src={registerImage}
+                        alt="Register Cover"
+                        className="w-full h-full object-cover animate-in fade-in duration-700"
+                    />
+                )}
                 <div className="absolute bottom-12 left-12 z-20">
                     <h2 className="text-4xl font-black italic tracking-tighter text-white mb-2">JUNTE-SE AO CLUBE</h2>
                     <p className="text-zinc-300 font-light tracking-widest uppercase text-sm">Crie sua conta e tenha acesso a drops exclusivos.</p>
@@ -149,3 +193,4 @@ export default function RegisterPage() {
         </div>
     );
 }
+

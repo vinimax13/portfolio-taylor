@@ -18,6 +18,8 @@ model User {
   createdAt DateTime  @default(now())
   updatedAt DateTime  @updatedAt
   refreshTokens RefreshToken[]
+  resetToken       String?
+  resetTokenExpiry DateTime?
 }
 
 model RefreshToken {
@@ -111,10 +113,11 @@ model GalleryImage {
 }
 
 model HeroSettings {
-  id          String   @id @default(cuid())
-  heroImage   String
-  modelName   String   @default("NITRO REPACKS")
-  subtitle    String   @default("Modelo da Ilha do Governador")
-  loginImage  String?  // Added for configurable login screen
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(cuid())
+  heroImage     String
+  modelName     String   @default("NITRO REPACKS")
+  subtitle      String   @default("Modelo da Ilha do Governador")
+  loginImage    String?  // Added for configurable login screen
+  registerImage String?  // Added for configurable register screen
+  updatedAt     DateTime @updatedAt
 }

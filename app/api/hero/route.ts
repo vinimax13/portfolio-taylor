@@ -20,7 +20,7 @@ import { uploadToCloudinary } from '@/lib/cloudinary';
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        let { heroImage, modelName, subtitle, loginImage } = body;
+        let { heroImage, modelName, subtitle, loginImage, registerImage } = body;
 
         // Upload heroImage if it's base64
         if (heroImage && heroImage.startsWith('data:image')) {
@@ -38,6 +38,14 @@ export async function POST(request: Request) {
             }
         }
 
+        // Upload registerImage if it's base64
+        if (registerImage && registerImage.startsWith('data:image')) {
+            const uploadRes = await uploadToCloudinary(registerImage, 'nitro-hero');
+            if (uploadRes.success) {
+                registerImage = uploadRes.url;
+            }
+        }
+
         // Check if settings exist
         const existingSettings = await prisma.heroSettings.findFirst();
 
@@ -49,7 +57,8 @@ export async function POST(request: Request) {
                     heroImage,
                     modelName,
                     subtitle,
-                    loginImage
+                    loginImage,
+                    registerImage
                 }
             });
         } else {
@@ -58,7 +67,8 @@ export async function POST(request: Request) {
                     heroImage: heroImage || '',
                     modelName: modelName || 'NITRO REPACKS',
                     subtitle: subtitle || 'Modelo da Ilha do Governador',
-                    loginImage: loginImage || ''
+                    loginImage: loginImage || '',
+                    registerImage: registerImage || ''
                 }
             });
         }
@@ -69,3 +79,4 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Error saving hero settings' }, { status: 500 });
     }
 }
+

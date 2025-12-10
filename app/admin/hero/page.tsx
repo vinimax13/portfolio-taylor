@@ -12,6 +12,7 @@ interface HeroSettings {
     modelName: string;
     subtitle: string;
     loginImage?: string;
+    registerImage?: string;
 }
 
 interface GalleryImage {
@@ -26,12 +27,13 @@ export default function AdminHeroPage() {
         heroImage: '',
         modelName: 'NITRO REPACKS',
         subtitle: 'Modelo da Ilha do Governador',
-        loginImage: ''
+        loginImage: '',
+        registerImage: ''
     });
     const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
     const [form, setForm] = useState(heroSettings);
     const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-    const [activeField, setActiveField] = useState<'heroImage' | 'loginImage'>('heroImage');
+    const [activeField, setActiveField] = useState<'heroImage' | 'loginImage' | 'registerImage'>('heroImage');
 
     useEffect(() => {
         fetch('/api/hero')
@@ -58,7 +60,7 @@ export default function AdminHeroPage() {
 
     // ...
 
-    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'heroImage' | 'loginImage') => {
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'heroImage' | 'loginImage' | 'registerImage') => {
         const file = e.target.files?.[0];
         if (file) {
             try {
@@ -72,7 +74,7 @@ export default function AdminHeroPage() {
         }
     };
 
-    const openGallery = (field: 'heroImage' | 'loginImage') => {
+    const openGallery = (field: 'heroImage' | 'loginImage' | 'registerImage') => {
         setActiveField(field);
         setIsGalleryOpen(true);
     };
@@ -166,6 +168,31 @@ export default function AdminHeroPage() {
                                 </label>
                                 <button
                                     onClick={() => openGallery('loginImage')}
+                                    className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
+                                >
+                                    Galeria
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Imagem de Registro</h3>
+
+                        <div className="aspect-video bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
+                            {form.registerImage ? (
+                                <img src={form.registerImage} className="w-full h-full object-cover" alt="Register Preview" />
+                            ) : (
+                                <div className="flex items-center justify-center h-full text-slate-400">Sem imagem selecionada</div>
+                            )}
+
+                            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <label className="cursor-pointer bg-white text-slate-900 px-4 py-2 rounded font-bold text-xs uppercase hover:bg-slate-200 transition-colors">
+                                    Upload
+                                    <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'registerImage')} />
+                                </label>
+                                <button
+                                    onClick={() => openGallery('registerImage')}
                                     className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
                                 >
                                     Galeria
