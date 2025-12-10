@@ -122,7 +122,7 @@ export default function AdminProductsPage() {
                         setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', image: '', isAvailable: true, sizes: [] });
                         setIsFormOpen(!isFormOpen);
                     }}
-                    className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-4 py-2 rounded flex items-center gap-2 font-bold uppercase tracking-widest text-xs shadow-sm"
+                    className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-4 py-2 rounded flex items-center gap-2 font-bold uppercase tracking-widest text-xs shadow-sm cursor-pointer"
                 >
                     <Plus className="w-4 h-4" /> Novo Produto
                 </button>
@@ -149,7 +149,7 @@ export default function AdminProductsPage() {
                                             <button
                                                 key={size}
                                                 onClick={() => toggleSize(size)}
-                                                className={`px-3 py-1 rounded text-xs font-bold border transition-colors ${formData.sizes.includes(size)
+                                                className={`px-3 py-1 rounded text-xs font-bold border transition-colors cursor-pointer ${formData.sizes.includes(size)
                                                     ? 'bg-[#6d28d9] text-white border-[#6d28d9]'
                                                     : 'bg-slate-50 text-slate-600 border-slate-200 hover:border-[#6d28d9]'
                                                     }`}

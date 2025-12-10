@@ -147,7 +147,7 @@ export default function AdminHeroPage() {
                                 Upload
                                 <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'heroImage')} />
                             </label>
-                            <button onClick={() => openGallery('heroImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors">
+                            <button onClick={() => openGallery('heroImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors cursor-pointer">
                                 Galeria
                             </button>
                         </div>
@@ -168,7 +168,7 @@ export default function AdminHeroPage() {
                                 Upload
                                 <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'loginImage')} />
                             </label>
-                            <button onClick={() => openGallery('loginImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors">
+                            <button onClick={() => openGallery('loginImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors cursor-pointer">
                                 Galeria
                             </button>
                         </div>
@@ -189,7 +189,7 @@ export default function AdminHeroPage() {
                                 Upload
                                 <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'registerImage')} />
                             </label>
-                            <button onClick={() => openGallery('registerImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors">
+                            <button onClick={() => openGallery('registerImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors cursor-pointer">
                                 Galeria
                             </button>
                         </div>
@@ -210,7 +210,7 @@ export default function AdminHeroPage() {
                                 Upload
                                 <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'forgotPasswordImage')} />
                             </label>
-                            <button onClick={() => openGallery('forgotPasswordImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors">
+                            <button onClick={() => openGallery('forgotPasswordImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors cursor-pointer">
                                 Galeria
                             </button>
                         </div>
@@ -231,7 +231,7 @@ export default function AdminHeroPage() {
                                 Upload
                                 <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'resetPasswordImage')} />
                             </label>
-                            <button onClick={() => openGallery('resetPasswordImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors">
+                            <button onClick={() => openGallery('resetPasswordImage')} className="bg-[#6d28d9] text-white px-3 py-1.5 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors cursor-pointer">
                                 Galeria
                             </button>
                         </div>
@@ -256,7 +256,7 @@ export default function AdminHeroPage() {
                         >
                             <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                                 <h3 className="font-bold text-slate-900 uppercase tracking-widest">Selecionar da Galeria</h3>
-                                <button onClick={() => setIsGalleryOpen(false)}><X className="w-5 h-5 text-slate-400 hover:text-slate-900" /></button>
+                                <button onClick={() => setIsGalleryOpen(false)} className="cursor-pointer"><X className="w-5 h-5 text-slate-400 hover:text-slate-900" /></button>
                             </div>
                             <div className="p-6 overflow-y-auto grid grid-cols-2 md:grid-cols-4 gap-4">
                                 {galleryImages.map((img, idx) => (

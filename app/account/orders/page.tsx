@@ -66,7 +66,7 @@ export default function OrdersPage() {
                                     )}
                                 </div>
                                 <div className="mt-4 flex justify-end">
-                                    <button className="text-sm font-bold uppercase tracking-widest text-zinc-400 hover:text-white flex items-center gap-1 transition-colors">
+                                    <button className="text-sm font-bold uppercase tracking-widest text-zinc-400 hover:text-white flex items-center gap-1 transition-colors cursor-pointer">
                                         Ver Detalhes <ChevronRight className="w-4 h-4" />
                                     </button>
                                 </div>

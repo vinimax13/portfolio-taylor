@@ -103,7 +103,7 @@ const ShopSection = ({ products, onProductClick }: { products: Product[], onProd
                                                     e.stopPropagation();
                                                     onProductClick(product);
                                                 }}
-                                                className="bg-white text-black px-8 py-4 font-black uppercase tracking-widest hover:bg-[#6d28d9] hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0 text-xs"
+                                                className="bg-white text-black px-8 py-4 font-black uppercase tracking-widest hover:bg-[#6d28d9] hover:text-white transition-all transform translate-y-4 group-hover:translate-y-0 text-xs cursor-pointer"
                                             >
                                                 Ver Detalhes
                                             </button>
@@ -147,7 +147,7 @@ const CartDrawer = ({ isOpen, onClose, cart, removeFromCart }: { isOpen: boolean
                     <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 25, stiffness: 200 }} className="fixed right-0 top-0 h-full w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-[70] flex flex-col shadow-2xl">
                         <div className="p-6 border-b border-zinc-800 flex justify-between items-center">
                             <h2 className="text-xl font-black tracking-tighter italic">SEU CARRINHO</h2>
-                            <button onClick={onClose}><X className="w-6 h-6 hover:text-[#8b5cf6] transition-colors" /></button>
+                            <button onClick={onClose} className="cursor-pointer"><X className="w-6 h-6 hover:text-[#8b5cf6] transition-colors" /></button>
                         </div>
                         <div className="flex-1 overflow-y-auto p-6 space-y-6">
                             {cart.length === 0 ? (
@@ -158,7 +158,7 @@ const CartDrawer = ({ isOpen, onClose, cart, removeFromCart }: { isOpen: boolean
                                         <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded" />
                                         <div className="flex-1 flex flex-col justify-between">
                                             <div><h3 className="font-bold text-sm leading-tight">{item.name}</h3><p className="text-xs text-zinc-400 mt-1">{item.category}</p></div>
-                                            <div className="flex justify-between items-end"><span className="font-mono text-[#8b5cf6]">{formatCurrency(item.price)}</span><button onClick={() => removeFromCart(index)} className="text-xs text-zinc-500 hover:text-red-500 transition-colors underline">Remover</button></div>
+                                            <div className="flex justify-between items-end"><span className="font-mono text-[#8b5cf6]">{formatCurrency(item.price)}</span><button onClick={() => removeFromCart(index)} className="text-xs text-zinc-500 hover:text-red-500 transition-colors underline cursor-pointer">Remover</button></div>
                                         </div>
                                     </motion.div>
                                 ))
@@ -166,7 +166,7 @@ const CartDrawer = ({ isOpen, onClose, cart, removeFromCart }: { isOpen: boolean
                         </div>
                         <div className="p-6 border-t border-zinc-800 bg-zinc-950">
                             <div className="flex justify-between items-center mb-4 text-xl font-bold"><span>TOTAL</span><span>{formatCurrency(total)}</span></div>
-                            <button className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-bold py-4 rounded-none uppercase tracking-widest transition-all">Finalizar Compra</button>
+                            <button className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-bold py-4 rounded-none uppercase tracking-widest transition-all cursor-pointer">Finalizar Compra</button>
                         </div>
                     </motion.div>
                 </>

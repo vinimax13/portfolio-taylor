@@ -43,8 +43,8 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                                             key={item.href}
                                             href={item.href}
                                             className={`flex items-center gap-3 px-4 py-3 rounded-md transition-all text-sm font-bold uppercase tracking-wide ${isActive
-                                                    ? 'bg-[#6d28d9] text-white'
-                                                    : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
+                                                ? 'bg-[#6d28d9] text-white'
+                                                : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
                                                 }`}
                                         >
                                             <Icon className="w-4 h-4" />
@@ -52,7 +52,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                                         </Link>
                                     );
                                 })}
-                                <button className="w-full flex items-center gap-3 px-4 py-3 rounded-md transition-all text-sm font-bold uppercase tracking-wide text-red-500 hover:bg-red-500/10 mt-8">
+                                <button className="w-full flex items-center gap-3 px-4 py-3 rounded-md transition-all text-sm font-bold uppercase tracking-wide text-red-500 hover:bg-red-500/10 mt-8 cursor-pointer">
                                     <LogOut className="w-4 h-4" />
                                     Sair
                                 </button>
