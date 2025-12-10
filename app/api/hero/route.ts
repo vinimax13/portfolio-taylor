@@ -20,31 +20,25 @@ import { uploadToCloudinary } from '@/lib/cloudinary';
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        let { heroImage, modelName, subtitle, loginImage, registerImage } = body;
+        let { heroImage, modelName, subtitle, loginImage, registerImage, forgotPasswordImage, resetPasswordImage } = body;
 
-        // Upload heroImage if it's base64
-        if (heroImage && heroImage.startsWith('data:image')) {
-            const uploadRes = await uploadToCloudinary(heroImage, 'nitro-hero');
-            if (uploadRes.success) {
-                heroImage = uploadRes.url;
+        // Helper function to upload base64 images
+        const uploadIfBase64 = async (image: string | undefined) => {
+            if (image && image.startsWith('data:image')) {
+                const uploadRes = await uploadToCloudinary(image, 'nitro-hero');
+                if (uploadRes.success) {
+                    return uploadRes.url;
+                }
             }
-        }
+            return image;
+        };
 
-        // Upload loginImage if it's base64
-        if (loginImage && loginImage.startsWith('data:image')) {
-            const uploadRes = await uploadToCloudinary(loginImage, 'nitro-hero');
-            if (uploadRes.success) {
-                loginImage = uploadRes.url;
-            }
-        }
-
-        // Upload registerImage if it's base64
-        if (registerImage && registerImage.startsWith('data:image')) {
-            const uploadRes = await uploadToCloudinary(registerImage, 'nitro-hero');
-            if (uploadRes.success) {
-                registerImage = uploadRes.url;
-            }
-        }
+        // Upload all images if they're base64
+        heroImage = await uploadIfBase64(heroImage);
+        loginImage = await uploadIfBase64(loginImage);
+        registerImage = await uploadIfBase64(registerImage);
+        forgotPasswordImage = await uploadIfBase64(forgotPasswordImage);
+        resetPasswordImage = await uploadIfBase64(resetPasswordImage);
 
         // Check if settings exist
         const existingSettings = await prisma.heroSettings.findFirst();
@@ -58,7 +52,9 @@ export async function POST(request: Request) {
                     modelName,
                     subtitle,
                     loginImage,
-                    registerImage
+                    registerImage,
+                    forgotPasswordImage,
+                    resetPasswordImage
                 }
             });
         } else {
@@ -68,7 +64,9 @@ export async function POST(request: Request) {
                     modelName: modelName || 'NITRO REPACKS',
                     subtitle: subtitle || 'Modelo da Ilha do Governador',
                     loginImage: loginImage || '',
-                    registerImage: registerImage || ''
+                    registerImage: registerImage || '',
+                    forgotPasswordImage: forgotPasswordImage || '',
+                    resetPasswordImage: resetPasswordImage || ''
                 }
             });
         }
@@ -79,4 +77,5 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Error saving hero settings' }, { status: 500 });
     }
 }
+
 

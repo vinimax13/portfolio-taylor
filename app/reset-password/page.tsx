@@ -143,16 +143,38 @@ function ResetPasswordForm() {
 }
 
 export default function ResetPasswordPage() {
+    const [pageImage, setPageImage] = React.useState<string | null>(null);
+
+    React.useEffect(() => {
+        fetch('/api/hero')
+            .then(res => res.json())
+            .then(data => {
+                if (data.resetPasswordImage) {
+                    setPageImage(data.resetPasswordImage);
+                } else if (data.loginImage) {
+                    setPageImage(data.loginImage);
+                } else {
+                    setPageImage("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                setPageImage("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+            });
+    }, []);
+
     return (
         <div className="h-screen flex bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white overflow-hidden">
             {/* Image Section - Hidden on mobile */}
             <div className="hidden lg:block w-1/2 h-full relative overflow-hidden bg-zinc-900">
                 <div className="absolute inset-0 bg-black/30 z-10" />
-                <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop"
-                    alt="Reset Password Cover"
-                    className="w-full h-full object-cover animate-in fade-in duration-700"
-                />
+                {pageImage && (
+                    <img
+                        src={pageImage}
+                        alt="Reset Password Cover"
+                        className="w-full h-full object-cover animate-in fade-in duration-700"
+                    />
+                )}
                 <div className="absolute bottom-12 left-12 z-20">
                     <h2 className="text-4xl font-black italic tracking-tighter text-white mb-2">NOVA SENHA</h2>
                     <p className="text-zinc-300 font-light tracking-widest uppercase text-sm">Crie uma nova senha segura para sua conta.</p>

@@ -13,6 +13,8 @@ interface HeroSettings {
     subtitle: string;
     loginImage?: string;
     registerImage?: string;
+    forgotPasswordImage?: string;
+    resetPasswordImage?: string;
 }
 
 interface GalleryImage {
@@ -28,12 +30,14 @@ export default function AdminHeroPage() {
         modelName: 'NITRO REPACKS',
         subtitle: 'Modelo da Ilha do Governador',
         loginImage: '',
-        registerImage: ''
+        registerImage: '',
+        forgotPasswordImage: '',
+        resetPasswordImage: ''
     });
     const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
     const [form, setForm] = useState(heroSettings);
     const [isGalleryOpen, setIsGalleryOpen] = useState(false);
-    const [activeField, setActiveField] = useState<'heroImage' | 'loginImage' | 'registerImage'>('heroImage');
+    const [activeField, setActiveField] = useState<'heroImage' | 'loginImage' | 'registerImage' | 'forgotPasswordImage' | 'resetPasswordImage'>('heroImage');
 
     useEffect(() => {
         fetch('/api/hero')
@@ -60,7 +64,7 @@ export default function AdminHeroPage() {
 
     // ...
 
-    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'heroImage' | 'loginImage' | 'registerImage') => {
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>, field: 'heroImage' | 'loginImage' | 'registerImage' | 'forgotPasswordImage' | 'resetPasswordImage') => {
         const file = e.target.files?.[0];
         if (file) {
             try {
@@ -74,7 +78,7 @@ export default function AdminHeroPage() {
         }
     };
 
-    const openGallery = (field: 'heroImage' | 'loginImage' | 'registerImage') => {
+    const openGallery = (field: 'heroImage' | 'loginImage' | 'registerImage' | 'forgotPasswordImage' | 'resetPasswordImage') => {
         setActiveField(field);
         setIsGalleryOpen(true);
     };
@@ -193,6 +197,56 @@ export default function AdminHeroPage() {
                                 </label>
                                 <button
                                     onClick={() => openGallery('registerImage')}
+                                    className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
+                                >
+                                    Galeria
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Imagem - Esqueci Senha</h3>
+
+                        <div className="aspect-video bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
+                            {form.forgotPasswordImage ? (
+                                <img src={form.forgotPasswordImage} className="w-full h-full object-cover" alt="Forgot Password Preview" />
+                            ) : (
+                                <div className="flex items-center justify-center h-full text-slate-400">Sem imagem selecionada</div>
+                            )}
+
+                            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <label className="cursor-pointer bg-white text-slate-900 px-4 py-2 rounded font-bold text-xs uppercase hover:bg-slate-200 transition-colors">
+                                    Upload
+                                    <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'forgotPasswordImage')} />
+                                </label>
+                                <button
+                                    onClick={() => openGallery('forgotPasswordImage')}
+                                    className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
+                                >
+                                    Galeria
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
+                        <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Imagem - Redefinir Senha</h3>
+
+                        <div className="aspect-video bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
+                            {form.resetPasswordImage ? (
+                                <img src={form.resetPasswordImage} className="w-full h-full object-cover" alt="Reset Password Preview" />
+                            ) : (
+                                <div className="flex items-center justify-center h-full text-slate-400">Sem imagem selecionada</div>
+                            )}
+
+                            <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+                                <label className="cursor-pointer bg-white text-slate-900 px-4 py-2 rounded font-bold text-xs uppercase hover:bg-slate-200 transition-colors">
+                                    Upload
+                                    <input type="file" className="hidden" onChange={(e) => handleImageUpload(e, 'resetPasswordImage')} />
+                                </label>
+                                <button
+                                    onClick={() => openGallery('resetPasswordImage')}
                                     className="bg-[#6d28d9] text-white px-4 py-2 rounded font-bold text-xs uppercase hover:bg-[#5b21b6] transition-colors"
                                 >
                                     Galeria

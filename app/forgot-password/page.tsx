@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Mail, Loader2, CheckCircle } from 'lucide-react';
 import { toast } from 'sonner';
@@ -10,6 +10,25 @@ export default function ForgotPasswordPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [email, setEmail] = useState('');
+    const [pageImage, setPageImage] = useState<string | null>(null);
+
+    useEffect(() => {
+        fetch('/api/hero')
+            .then(res => res.json())
+            .then(data => {
+                if (data.forgotPasswordImage) {
+                    setPageImage(data.forgotPasswordImage);
+                } else if (data.loginImage) {
+                    setPageImage(data.loginImage);
+                } else {
+                    setPageImage("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                setPageImage("https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop");
+            });
+    }, []);
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -43,11 +62,13 @@ export default function ForgotPasswordPage() {
             {/* Image Section - Hidden on mobile */}
             <div className="hidden lg:block w-1/2 h-full relative overflow-hidden bg-zinc-900">
                 <div className="absolute inset-0 bg-black/30 z-10" />
-                <img
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=1964&auto=format&fit=crop"
-                    alt="Forgot Password Cover"
-                    className="w-full h-full object-cover animate-in fade-in duration-700"
-                />
+                {pageImage && (
+                    <img
+                        src={pageImage}
+                        alt="Forgot Password Cover"
+                        className="w-full h-full object-cover animate-in fade-in duration-700"
+                    />
+                )}
                 <div className="absolute bottom-12 left-12 z-20">
                     <h2 className="text-4xl font-black italic tracking-tighter text-white mb-2">RECUPERE SUA CONTA</h2>
                     <p className="text-zinc-300 font-light tracking-widest uppercase text-sm">Enviaremos um link para redefinir sua senha.</p>
