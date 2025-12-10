@@ -106,7 +106,7 @@ export default function ForgotPasswordPage() {
                                     Não recebeu? Verifique sua caixa de spam ou{' '}
                                     <button
                                         onClick={() => setIsSuccess(false)}
-                                        className="text-[#6d28d9] hover:text-[#8b5cf6] font-bold transition-colors"
+                                        className="text-[#6d28d9] hover:text-[#8b5cf6] font-bold transition-colors cursor-pointer"
                                     >
                                         tente novamente
                                     </button>
@@ -132,7 +132,7 @@ export default function ForgotPasswordPage() {
                                 <button
                                     type="submit"
                                     disabled={isLoading}
-                                    className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-bold uppercase tracking-widest py-4 text-sm transition-all hover:scale-[1.02] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                                    className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-bold uppercase tracking-widest py-4 text-sm transition-all hover:scale-[1.02] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                 >
                                     {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Enviar Link'}
                                 </button>
