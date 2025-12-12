@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, X } from 'lucide-react';
 import { toast } from 'sonner';
+import Image from 'next/image';
 import { compressImage } from '@/lib/imageUtils';
 
 interface HeroSettings {
@@ -138,7 +139,7 @@ export default function AdminHeroPage() {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Imagem Hero</h3>
                     <div className="aspect-[4/3] bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
                         {form.heroImage ? (
-                            <img src={form.heroImage} className="w-full h-full object-cover" alt="Hero Preview" />
+                            <Image src={form.heroImage} fill className="object-cover" alt="Hero Preview" sizes="300px" />
                         ) : (
                             <div className="flex items-center justify-center h-full text-slate-400 text-xs">Sem imagem</div>
                         )}
@@ -159,7 +160,7 @@ export default function AdminHeroPage() {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Imagem Login</h3>
                     <div className="aspect-[4/3] bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
                         {form.loginImage ? (
-                            <img src={form.loginImage} className="w-full h-full object-cover" alt="Login Preview" />
+                            <Image src={form.loginImage} fill className="object-cover" alt="Login Preview" sizes="300px" />
                         ) : (
                             <div className="flex items-center justify-center h-full text-slate-400 text-xs">Sem imagem</div>
                         )}
@@ -180,7 +181,7 @@ export default function AdminHeroPage() {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Imagem Registro</h3>
                     <div className="aspect-[4/3] bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
                         {form.registerImage ? (
-                            <img src={form.registerImage} className="w-full h-full object-cover" alt="Register Preview" />
+                            <Image src={form.registerImage} fill className="object-cover" alt="Register Preview" sizes="300px" />
                         ) : (
                             <div className="flex items-center justify-center h-full text-slate-400 text-xs">Sem imagem</div>
                         )}
@@ -201,7 +202,7 @@ export default function AdminHeroPage() {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Esqueci Senha</h3>
                     <div className="aspect-[4/3] bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
                         {form.forgotPasswordImage ? (
-                            <img src={form.forgotPasswordImage} className="w-full h-full object-cover" alt="Forgot Password Preview" />
+                            <Image src={form.forgotPasswordImage} fill className="object-cover" alt="Forgot Password Preview" sizes="300px" />
                         ) : (
                             <div className="flex items-center justify-center h-full text-slate-400 text-xs">Sem imagem</div>
                         )}
@@ -222,7 +223,7 @@ export default function AdminHeroPage() {
                     <h3 className="text-xs font-bold uppercase tracking-widest text-slate-500">Redefinir Senha</h3>
                     <div className="aspect-[4/3] bg-slate-100 rounded overflow-hidden relative group border border-slate-200">
                         {form.resetPasswordImage ? (
-                            <img src={form.resetPasswordImage} className="w-full h-full object-cover" alt="Reset Password Preview" />
+                            <Image src={form.resetPasswordImage} fill className="object-cover" alt="Reset Password Preview" sizes="300px" />
                         ) : (
                             <div className="flex items-center justify-center h-full text-slate-400 text-xs">Sem imagem</div>
                         )}
@@ -269,7 +270,7 @@ export default function AdminHeroPage() {
                                                 setIsGalleryOpen(false);
                                             }}
                                         >
-                                            <img src={img.src} className="w-full h-full object-cover" alt={img.title} />
+                                            <Image src={img.src} fill className="object-cover" alt={img.title} sizes="150px" />
                                             <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
                                         </div>
                                     ))}

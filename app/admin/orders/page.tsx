@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
+import Image from 'next/image';
 import { formatCurrency } from '../../data';
 
 interface OrderItem {
@@ -139,8 +140,8 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
                         {order.itemsList && order.itemsList.length > 0 ? (
                             order.itemsList.map((item, index) => (
                                 <div key={index} className="flex gap-4 items-center bg-slate-50 p-3 rounded-lg border border-slate-200">
-                                    <div className="w-16 h-16 bg-white rounded overflow-hidden flex-shrink-0 border border-slate-200">
-                                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                                    <div className="w-16 h-16 bg-white rounded overflow-hidden flex-shrink-0 border border-slate-200 relative">
+                                        <Image src={item.image} alt={item.name} fill className="object-cover" sizes="64px" />
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <h4 className="font-bold text-slate-900 text-sm truncate">{item.name}</h4>

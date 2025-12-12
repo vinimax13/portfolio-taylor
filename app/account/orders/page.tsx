@@ -3,6 +3,7 @@
 import React from 'react';
 import { INITIAL_ORDERS, formatCurrency } from '@/app/data';
 import { Package, ChevronRight, Clock, CheckCircle, Truck } from 'lucide-react';
+import Image from 'next/image';
 
 export default function OrdersPage() {
     // Filter orders for the mocked user (assuming ID 1023/1024/1025 are relevant or just showing all for demo)
@@ -57,8 +58,8 @@ export default function OrdersPage() {
                             <div className="p-6 bg-black/20">
                                 <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
                                     {order.itemsList?.map((item, idx) => (
-                                        <div key={idx} className="flex-shrink-0 w-16 h-16 bg-zinc-800 rounded overflow-hidden border border-zinc-700">
-                                            <img src={item.image} alt={item.name} className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" />
+                                        <div key={idx} className="flex-shrink-0 w-16 h-16 bg-zinc-800 rounded overflow-hidden border border-zinc-700 relative">
+                                            <Image src={item.image} alt={item.name} fill className="object-cover opacity-80 group-hover:opacity-100 transition-opacity" sizes="64px" />
                                         </div>
                                     ))}
                                     {(!order.itemsList || order.itemsList.length === 0) && (

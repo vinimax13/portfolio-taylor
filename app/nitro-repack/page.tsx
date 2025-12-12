@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Filter, Zap, X } from 'lucide-react';
+import Image from 'next/image';
 
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
@@ -92,10 +93,14 @@ const ShopSection = ({ products, onProductClick }: { products: Product[], onProd
                                     onClick={() => onProductClick(product)}
                                 >
                                     <div className="relative aspect-[3/4] bg-zinc-900 overflow-hidden mb-4 border border-zinc-800 group-hover:border-[#6d28d9] transition-colors">
-                                        <img
+                                        <Image
                                             src={product.image}
                                             alt={product.name}
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                            fill
+                                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                            loading="lazy"
+                                            className="object-cover transition-transform duration-700 group-hover:scale-110"
+                                            quality={75}
                                         />
                                         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                             <button
@@ -155,7 +160,9 @@ const CartDrawer = ({ isOpen, onClose, cart, removeFromCart }: { isOpen: boolean
                             ) : (
                                 cart.map((item, index) => (
                                     <motion.div layout key={`${item.id}-${index}`} className="flex gap-4 bg-zinc-950/50 p-3 rounded-lg border border-zinc-800">
-                                        <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded" />
+                                        <div className="relative w-20 h-20 flex-shrink-0">
+                                            <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover rounded" />
+                                        </div>
                                         <div className="flex-1 flex flex-col justify-between">
                                             <div><h3 className="font-bold text-sm leading-tight">{item.name}</h3><p className="text-xs text-zinc-400 mt-1">{item.category}</p></div>
                                             <div className="flex justify-between items-end"><span className="font-mono text-[#8b5cf6]">{formatCurrency(item.price)}</span><button onClick={() => removeFromCart(index)} className="text-xs text-zinc-500 hover:text-red-500 transition-colors underline cursor-pointer">Remover</button></div>

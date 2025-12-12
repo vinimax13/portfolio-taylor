@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Zap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 import { HERO_BG } from './data';
 
 // --- SHARED COMPONENTS ---
@@ -59,10 +60,14 @@ const HeroModelSection = ({ onShopClick, settings }: { onShopClick: () => void, 
     return (
         <section ref={ref} className="h-screen w-full relative overflow-hidden bg-black flex items-center justify-center">
             <motion.div style={{ y: yBg }} className="absolute inset-0 z-0">
-                <img
+                <Image
                     src={settings.heroImage || HERO_BG}
                     alt="Model Hero Background"
-                    className="w-full h-full object-cover opacity-70 scale-110"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover opacity-70 scale-110"
+                    quality={85}
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-zinc-950" />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
@@ -102,7 +107,7 @@ const HeroModelSection = ({ onShopClick, settings }: { onShopClick: () => void, 
 
                     <button
                         onClick={onShopClick}
-                        className="mt-8 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white px-8 py-3 text-sm font-bold uppercase tracking-widest transition-all hover:scale-105"
+                        className="mt-8 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 text-white px-8 py-3 text-sm font-bold uppercase tracking-widest transition-all hover:scale-105 cursor-pointer"
                     >
                         Shop Collection
                     </button>
@@ -145,11 +150,15 @@ const LookbookGrid = ({ images }: { images: { src: string, title: string, descri
                             transition={{ delay: idx * 0.1, duration: 0.8 }}
                             className="group relative break-inside-avoid overflow-hidden rounded-sm border border-white/5 bg-zinc-900 mb-6"
                         >
-                            <div className="relative w-full overflow-hidden">
-                                <img
+                            <div className="relative w-full overflow-hidden aspect-[3/4]">
+                                <Image
                                     src={item.src}
                                     alt={item.title}
-                                    className="w-full h-auto object-cover transition-all duration-700 group-hover:scale-105 group-hover:brightness-110 filter grayscale group-hover:grayscale-0"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                    loading="lazy"
+                                    className="object-cover transition-all duration-700 group-hover:scale-105 group-hover:brightness-110 filter grayscale group-hover:grayscale-0"
+                                    quality={75}
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
                                     <span className="text-[#6d28d9] text-xs font-bold tracking-widest mb-1">{item.title}</span>

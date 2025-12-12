@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Zap, Upload, Users, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
+import Image from 'next/image';
 import { compressImage } from '@/lib/imageUtils';
 
 interface GalleryImage {
@@ -153,7 +154,7 @@ export default function AdminGalleryPage() {
                 ) : (
                     images.map((img, idx) => (
                         <div key={idx} className="relative aspect-[3/4] group shadow-sm rounded-lg overflow-hidden bg-slate-100">
-                            <img src={img.src} className="w-full h-full object-cover" alt={`Gallery ${idx}`} />
+                            <Image src={img.src} fill className="object-cover" alt={`Gallery ${idx}`} sizes="(max-width: 768px) 50vw, 25vw" />
 
                             {/* Overlay Actions */}
                             <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-3">
@@ -200,7 +201,9 @@ export default function AdminGalleryPage() {
                                 <div>
                                     <label className="block text-xs font-bold uppercase tracking-widest text-slate-500 mb-1">Imagem</label>
                                     <div className="flex items-center gap-4">
-                                        <img src={editForm.src || images[editingIndex].src} alt="Preview" className="w-16 h-16 object-cover rounded border border-slate-200" />
+                                        <div className="relative w-16 h-16 flex-shrink-0">
+                                            <Image src={editForm.src || images[editingIndex].src} alt="Preview" fill className="object-cover rounded border border-slate-200" sizes="64px" />
+                                        </div>
                                         <label className="cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-2 rounded text-xs font-bold uppercase tracking-wider transition-colors">
                                             Trocar Foto
                                             <input type="file" className="hidden" onChange={async (e) => {

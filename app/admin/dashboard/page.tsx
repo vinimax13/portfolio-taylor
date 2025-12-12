@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { DollarSign, ArrowDown, Zap, Package, ShoppingBag, Loader2 } from 'lucide-react';
+import Image from 'next/image';
 import { formatCurrency } from '../../data';
 
 interface Product {
@@ -158,7 +159,9 @@ export default function AdminDashboardPage() {
                         <div className="space-y-4">
                             {products.slice(0, 5).map(prod => (
                                 <div key={prod.id} className="flex items-center gap-4">
-                                    <img src={prod.image} className="w-10 h-10 object-cover rounded" alt="mini" />
+                                    <div className="relative w-10 h-10 flex-shrink-0">
+                                        <Image src={prod.image} fill className="object-cover rounded" alt="mini" sizes="40px" />
+                                    </div>
                                     <div className="flex-1">
                                         <p className="text-slate-900 text-sm font-bold truncate">{prod.name}</p>
                                         <p className="text-slate-500 text-xs">{prod.category}</p>

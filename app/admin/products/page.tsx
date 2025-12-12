@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Trash2, Upload } from 'lucide-react';
+import Image from 'next/image';
 import { Product, formatCurrency } from '../../data';
 
 const APPAREL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
@@ -173,7 +174,9 @@ export default function AdminProductsPage() {
                             </div>
                             <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-[#6d28d9] transition-colors relative bg-slate-50">
                                 {formData.image ? (
-                                    <img src={formData.image} alt="Preview" className="h-32 object-cover rounded mb-4" />
+                                    <div className="relative h-32 w-full">
+                                        <Image src={formData.image} alt="Preview" fill className="object-cover rounded" sizes="200px" />
+                                    </div>
                                 ) : (
                                     <Upload className="w-8 h-8 text-slate-400 mb-2" />
                                 )}
@@ -195,7 +198,7 @@ export default function AdminProductsPage() {
                     {products.map(product => (
                         <div key={product.id} className={`bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-6 group shadow-sm hover:shadow-md transition-shadow ${!product.isAvailable ? 'opacity-60' : ''}`}>
                             <div className="w-16 h-16 bg-slate-100 rounded overflow-hidden flex-shrink-0 relative">
-                                <img src={product.image} className="w-full h-full object-cover" alt={product.name} />
+                                <Image src={product.image} fill className="object-cover" alt={product.name} sizes="64px" />
                                 {!product.isAvailable && (
                                     <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                                         <span className="text-[10px] text-white font-bold uppercase">Indisp.</span>
