@@ -3,71 +3,79 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Navbar } from '@/components/layout/Navbar';
-import { Footer } from '@/components/layout/Footer';
-import { Package, MapPin, LogOut, User } from 'lucide-react';
+import { Package, MapPin, Heart, User, Home } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
+
+const navItems = [
+    { href: '/account/orders', label: 'Meus Pedidos', icon: Package },
+    { href: '/account/addresses', label: 'Endereços', icon: MapPin },
+    { href: '/account/wishlist', label: 'Favoritos', icon: Heart },
+];
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
+    const { user } = useAuth();
 
-    const menuItems = [
-        { href: '/account/orders', label: 'Meus Pedidos', icon: Package },
-        { href: '/account/addresses', label: 'Endereços', icon: MapPin },
-    ];
+    if (!user) {
+        return <div className="min-h-screen bg-black text-white flex items-center justify-center">Carregando...</div>;
+    }
 
     return (
-        <div className="min-h-screen bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white flex flex-col">
-            <Navbar cartCount={0} setIsCartOpen={() => { }} />
-
-            <main className="flex-1 container mx-auto px-6 pt-32 pb-20">
-                <div className="flex flex-col lg:flex-row gap-12">
+        <div className="min-h-screen bg-black text-white">
+            <div className="container mx-auto px-6 py-32 max-w-7xl">
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
                     {/* Sidebar */}
-                    <aside className="w-full lg:w-64 flex-shrink-0">
-                        <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6">
-                            <div className="flex items-center gap-4 mb-8 pb-8 border-b border-zinc-800">
-                                <div className="w-12 h-12 bg-zinc-800 rounded-full flex items-center justify-center">
-                                    <User className="w-6 h-6 text-zinc-400" />
+                    <aside className="lg:col-span-1">
+                        <div className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 sticky top-32">
+                            <div className="flex items-center gap-3 mb-6 pb-6 border-b border-zinc-800">
+                                <div className="w-12 h-12 rounded-full bg-[#6d28d9] flex items-center justify-center">
+                                    <User className="w-6 h-6 text-white" />
                                 </div>
                                 <div>
-                                    <p className="font-bold text-white">Vinicius</p>
-                                    <p className="text-xs text-zinc-500">vinicius@example.com</p>
+                                    <p className="font-bold text-white">{user.name || 'Usuário'}</p>
+                                    <p className="text-xs text-zinc-500">{user.email}</p>
                                 </div>
                             </div>
 
                             <nav className="space-y-2">
-                                {menuItems.map(item => {
+                                {navItems.map((item) => {
                                     const Icon = item.icon;
                                     const isActive = pathname === item.href;
                                     return (
                                         <Link
                                             key={item.href}
                                             href={item.href}
-                                            className={`flex items-center gap-3 px-4 py-3 rounded-md transition-all text-sm font-bold uppercase tracking-wide ${isActive
-                                                ? 'bg-[#6d28d9] text-white'
-                                                : 'text-zinc-400 hover:bg-zinc-800 hover:text-white'
-                                                }`}
+                                            className={`flex items-center gap-3 p-3 rounded transition-colors ${
+                                                isActive
+                                                    ? 'bg-[#6d28d9]/20 text-[#6d28d9] border border-[#6d28d9]/30'
+                                                    : 'text-zinc-400 hover:text-white hover:bg-zinc-800'
+                                            }`}
                                         >
-                                            <Icon className="w-4 h-4" />
-                                            {item.label}
+                                            <Icon className="w-5 h-5" />
+                                            <span className="text-sm font-bold">{item.label}</span>
                                         </Link>
                                     );
                                 })}
-                                <button className="w-full flex items-center gap-3 px-4 py-3 rounded-md transition-all text-sm font-bold uppercase tracking-wide text-red-500 hover:bg-red-500/10 mt-8 cursor-pointer">
-                                    <LogOut className="w-4 h-4" />
-                                    Sair
-                                </button>
                             </nav>
+
+                            <div className="mt-6 pt-6 border-t border-zinc-800">
+                                <Link
+                                    href="/nitro-repack"
+                                    className="flex items-center gap-3 p-3 rounded text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+                                >
+                                    <Home className="w-5 h-5" />
+                                    <span className="text-sm font-bold">Voltar para Loja</span>
+                                </Link>
+                            </div>
                         </div>
                     </aside>
 
-                    {/* Content */}
-                    <div className="flex-1">
+                    {/* Main Content */}
+                    <main className="lg:col-span-3">
                         {children}
-                    </div>
+                    </main>
                 </div>
-            </main>
-
-            <Footer />
+            </div>
         </div>
     );
 }

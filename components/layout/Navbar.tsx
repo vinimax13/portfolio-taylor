@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShoppingBag, Menu, Lock, Zap, User, Package, MapPin, LogOut } from 'lucide-react';
+import { ShoppingBag, Menu, Lock, Zap, User, Package, MapPin, LogOut, Heart } from 'lucide-react';
 import Link from 'next/link';
 import {
     DropdownMenu,
@@ -12,6 +12,13 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import dynamic from 'next/dynamic';
+
+// Lazy load MobileMenu (only loads on mobile)
+const MobileMenu = dynamic(() => import('@/components/MobileMenu').then(mod => ({ default: mod.MobileMenu })), {
+    ssr: false,
+    loading: () => null, // No loading state needed for menu
+});
 
 export const NitroLogo = () => (
     <div className="flex flex-col items-center leading-none select-none cursor-pointer group">
@@ -27,6 +34,7 @@ import { useAuth } from '@/context/AuthContext';
 
 export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsCartOpen: (isOpen: boolean) => void }) => {
     const { user, logout } = useAuth();
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
 
     return (
         <motion.nav
@@ -68,6 +76,11 @@ export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsC
                                     <MapPin className="w-4 h-4" /> Endereços
                                 </Link>
                             </DropdownMenuItem>
+                            <DropdownMenuItem className="focus:bg-zinc-800 cursor-pointer" asChild>
+                                <Link href="/account/wishlist" className="flex items-center gap-2">
+                                    <Heart className="w-4 h-4" /> Favoritos
+                                </Link>
+                            </DropdownMenuItem>
                             <DropdownMenuItem
                                 className="focus:bg-zinc-800 cursor-pointer text-red-500 focus:text-red-500"
                                 onClick={logout}
@@ -87,13 +100,23 @@ export const Navbar = ({ cartCount, setIsCartOpen }: { cartCount: number, setIsC
                 <div className="relative cursor-pointer group" onClick={() => setIsCartOpen(true)}>
                     <ShoppingBag className="w-6 h-6 text-white group-hover:text-[#8b5cf6] transition-colors drop-shadow-md" />
                     {cartCount > 0 && (
-                        <span className="absolute -top-2 -right-2 bg-[#6d28d9] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-lg">
+                        <motion.span
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            className="absolute -top-2 -right-2 bg-[#6d28d9] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-lg"
+                        >
                             {cartCount}
-                        </span>
+                        </motion.span>
                     )}
                 </div>
-                <Menu className="md:hidden w-6 h-6 text-white drop-shadow-md" />
+                <button
+                    onClick={() => setIsMobileMenuOpen(true)}
+                    className="md:hidden cursor-pointer"
+                >
+                    <Menu className="w-6 h-6 text-white drop-shadow-md" />
+                </button>
             </div>
+            <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
         </motion.nav>
     );
 };

@@ -3,7 +3,7 @@ ALTER TABLE "Order" ADD COLUMN "paymentMethod" TEXT NOT NULL DEFAULT 'STRIPE';
 ALTER TABLE "Order" ADD COLUMN "pixQrCodeId" TEXT;
 ALTER TABLE "Order" ADD COLUMN "pixBrCode" TEXT;
 ALTER TABLE "Order" ADD COLUMN "pixBrCodeBase64" TEXT;
-ALTER TABLE "Order" ADD COLUMN "pixExpiresAt" DATETIME;
+ALTER TABLE "Order" ADD COLUMN "pixExpiresAt" TIMESTAMP(3);
 ALTER TABLE "Order" ADD COLUMN "customerPhone" TEXT;
 
 -- Make stripeSessionId nullable since PIX orders won't have one
