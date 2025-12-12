@@ -25,3 +25,18 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans);
 }
+
+/* Performance optimizations */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  content-visibility: auto;
+}
+
+/* Reduce layout shifts */
+[data-nextjs-scroll-focus-boundary] {
+  display: contents;
+}
