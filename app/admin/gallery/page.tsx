@@ -134,7 +134,7 @@ export default function AdminGalleryPage() {
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <div className="aspect-[3/4] bg-slate-50 border-2 border-dashed border-slate-300 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-[#6d28d9] hover:bg-slate-100 transition-all relative group">
+                <div className="aspect-[3/4] bg-slate-50 border-2 border-dashed border-slate-300 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:border-[#6d28d9] hover:bg-slate-100 transition-all relative group">
                     <Upload className="w-10 h-10 text-slate-400 mb-4 group-hover:text-[#6d28d9] transition-colors" />
                     <p className="text-slate-500 text-xs font-bold uppercase tracking-widest group-hover:text-slate-900">Adicionar Foto</p>
                     <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleUpload} />
@@ -143,7 +143,7 @@ export default function AdminGalleryPage() {
                 {isLoading ? (
                     // Skeleton Loading
                     Array.from({ length: 8 }).map((_, i) => (
-                        <div key={i} className="aspect-[3/4] bg-slate-100 rounded-lg animate-pulse flex flex-col overflow-hidden">
+                        <div key={i} className="aspect-[3/4] bg-slate-100 rounded-xl animate-pulse flex flex-col overflow-hidden">
                             <div className="flex-1 bg-slate-200" />
                             <div className="h-16 bg-slate-100 p-4 space-y-2">
                                 <div className="h-3 bg-slate-200 rounded w-3/4" />
@@ -153,7 +153,7 @@ export default function AdminGalleryPage() {
                     ))
                 ) : (
                     images.map((img, idx) => (
-                        <div key={idx} className="relative aspect-[3/4] group shadow-sm rounded-lg overflow-hidden bg-slate-100">
+                        <div key={idx} className="relative aspect-[3/4] group shadow-sm rounded-xl overflow-hidden bg-slate-100">
                             <Image src={img.src} fill className="object-cover" alt={`Gallery ${idx}`} sizes="(max-width: 768px) 50vw, 25vw" />
 
                             {/* Overlay Actions */}
@@ -191,7 +191,7 @@ export default function AdminGalleryPage() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-white rounded-lg shadow-xl w-full max-w-md overflow-hidden"
+                            className="bg-white rounded-xl shadow-xl w-full max-w-md overflow-hidden"
                         >
                             <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                                 <h3 className="font-bold text-slate-900 uppercase tracking-widest">Editar Detalhes</h3>

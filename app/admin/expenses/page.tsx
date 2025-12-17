@@ -36,7 +36,7 @@ export default function AdminExpensesPage() {
         <div className="space-y-6">
             <h2 className="text-3xl font-black italic tracking-tighter text-slate-900">CONTROLE DE GASTOS</h2>
 
-            <div className="bg-white p-6 rounded-lg border border-slate-200 mb-8 shadow-sm">
+            <div className="bg-white p-6 rounded-xl border border-slate-200 mb-8 shadow-sm">
                 <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500 mb-4">Adicionar Nova Despesa</h3>
                 <div className="flex gap-4">
                     <input placeholder="Descrição do gasto" className="flex-1 bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={newExpense.name} onChange={e => setNewExpense({ ...newExpense, name: e.target.value })} />
@@ -73,17 +73,17 @@ export default function AdminExpensesPage() {
 
             <div className="space-y-3">
                 {filteredExpenses.map(expense => (
-                    <div key={expense.id} className="flex items-center justify-between bg-white p-4 rounded border border-slate-200 shadow-sm">
+                    <div key={expense.id} className="flex items-center justify-between bg-white p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-200 group">
                         <div className="flex items-center gap-4">
-                            <div className="p-3 bg-red-100 rounded-full"><DollarSign className="w-5 h-5 text-red-500" /></div>
+                            <div className="p-3 bg-gradient-to-br from-red-50 to-red-100 rounded-xl group-hover:scale-110 transition-transform duration-200"><DollarSign className="w-5 h-5 text-red-600" /></div>
                             <div>
                                 <p className="font-bold text-slate-900">{expense.name}</p>
                                 <p className="text-xs text-slate-500">{expense.category} • {expense.date}</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-6">
-                            <span className="font-mono text-red-500">- {formatCurrency(expense.amount)}</span>
-                            <button onClick={() => handleDelete(expense.id)} className="text-slate-400 hover:text-red-500 cursor-pointer"><Trash2 className="w-4 h-4" /></button>
+                            <span className="text-red-600 font-bold text-base">- {formatCurrency(expense.amount)}</span>
+                            <button onClick={() => handleDelete(expense.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 cursor-pointer hover:scale-110"><Trash2 className="w-5 h-5" /></button>
                         </div>
                     </div>
                 ))}

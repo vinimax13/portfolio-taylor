@@ -9,50 +9,12 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Product, formatCurrency } from '@/app/data';
 import { useCart } from '@/context/CartContext';
-import dynamic from 'next/dynamic';
-import WishlistButton from '@/components/WishlistButton';
-
-// Lazy load heavy components
-const ProductReviews = dynamic(() => import('@/components/ProductReviews'), {
-    loading: () => (
-        <div className="mt-12 border-t border-zinc-800 pt-8">
-            <div className="h-8 bg-zinc-900 rounded w-48 mb-6 animate-pulse" />
-            <div className="space-y-4">
-                {[1, 2, 3].map(i => (
-                    <div key={i} className="bg-zinc-900/50 border border-zinc-800 rounded-lg p-6 animate-pulse">
-                        <div className="h-4 bg-zinc-800 rounded w-32 mb-4" />
-                        <div className="h-20 bg-zinc-800 rounded" />
-                    </div>
-                ))}
-            </div>
-        </div>
-    ),
-    ssr: false,
-});
-
-const RelatedProducts = dynamic(() => import('@/components/RelatedProducts'), {
-    loading: () => (
-        <div className="mt-12 border-t border-zinc-800 pt-8">
-            <div className="h-8 bg-zinc-900 rounded w-64 mb-6 animate-pulse" />
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {[1, 2, 3, 4].map(i => (
-                    <div key={i} className="animate-pulse">
-                        <div className="aspect-[3/4] bg-zinc-900 rounded mb-4" />
-                        <div className="h-4 bg-zinc-900 rounded mb-2" />
-                        <div className="h-3 bg-zinc-900 rounded w-2/3" />
-                    </div>
-                ))}
-            </div>
-        </div>
-    ),
-    ssr: false,
-});
+import { useRouter } from 'next/navigation';
 
 export default function ProductDetailsPage() {
     const params = useParams();
     const router = useRouter();
-    const { addToCart, getItemCount } = useCart();
-    const [isCartOpen, setIsCartOpen] = useState(false);
+    const { addItem } = useCart();
     const id = Array.isArray(params.id) ? params.id[0] : params.id;
     const [product, setProduct] = useState<Product | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -60,6 +22,7 @@ export default function ProductDetailsPage() {
     const [selectedSize, setSelectedSize] = useState<string>('');
     const [selectedColor, setSelectedColor] = useState<string>('');
     const [quantity, setQuantity] = useState(1);
+    const [isCartOpen, setIsCartOpen] = useState(false);
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -105,43 +68,19 @@ export default function ProductDetailsPage() {
             return;
         }
 
-        addToCart(product, quantity, selectedSize || undefined, selectedColor || undefined);
+        addItem({
+            productId: product.id,
+            name: product.name,
+            price: product.price,
+            quantity,
+            image: product.image,
+            size: selectedSize || undefined,
+            color: selectedColor || undefined,
+        });
     };
 
-    if (isLoading) {
-        return (
-            <div className="min-h-screen bg-black text-white">
-                <Navbar cartCount={getItemCount()} setIsCartOpen={setIsCartOpen} />
-                <main className="pt-32 pb-20 container mx-auto px-6">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
-                        <div className="aspect-[3/4] lg:aspect-square bg-zinc-900 rounded-lg animate-pulse" />
-                        <div className="space-y-6">
-                            <div className="h-8 bg-zinc-900 rounded animate-pulse" />
-                            <div className="h-12 bg-zinc-900 rounded animate-pulse" />
-                            <div className="h-24 bg-zinc-900 rounded animate-pulse" />
-                            <div className="h-32 bg-zinc-900 rounded animate-pulse" />
-                        </div>
-                    </div>
-                </main>
-            </div>
-        );
-    }
-    
-    if (!product) {
-        return (
-            <div className="min-h-screen bg-black text-white flex items-center justify-center">
-                <div className="text-center">
-                    <p className="text-xl mb-4">Produto não encontrado</p>
-                    <button
-                        onClick={() => router.push('/nitro-repack')}
-                        className="text-[#6d28d9] hover:text-[#8b5cf6] uppercase tracking-widest text-sm font-bold"
-                    >
-                        Voltar para Loja
-                    </button>
-                </div>
-            </div>
-        );
-    }
+    if (isLoading) return <div className="min-h-screen bg-black text-white flex items-center justify-center">Carregando...</div>;
+    if (!product) return <div className="min-h-screen bg-black text-white flex items-center justify-center">Produto não encontrado</div>;
 
     // Mock sizes/colors if not in data yet for demonstration
     const sizes = product.sizes || ['S', 'M', 'L', 'XL'];
@@ -149,7 +88,7 @@ export default function ProductDetailsPage() {
 
     return (
         <div className="min-h-screen bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white">
-            <Navbar cartCount={getItemCount()} setIsCartOpen={setIsCartOpen} />
+            <Navbar cartCount={0} setIsCartOpen={setIsCartOpen} />
 
             <main className="pt-32 pb-20 container mx-auto px-6">
                 <button
@@ -173,9 +112,6 @@ export default function ProductDetailsPage() {
                         />
                         <div className="absolute top-4 left-4 bg-black/80 backdrop-blur px-3 py-1 rounded text-xs font-bold uppercase tracking-widest text-white">
                             {product.category}
-                        </div>
-                        <div className="absolute top-4 right-4">
-                            <WishlistButton productId={product.id} />
                         </div>
                     </motion.div>
 
@@ -258,7 +194,7 @@ export default function ProductDetailsPage() {
                             </div>
                             <button
                                 onClick={handleAddToCart}
-                                className="flex-1 bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black uppercase tracking-widest py-4 text-sm transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
+                                className="flex-1 bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black uppercase tracking-widest py-4 text-sm transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
                             >
                                 <ShoppingBag className="w-4 h-4" /> Adicionar ao Carrinho
                             </button>
@@ -277,12 +213,6 @@ export default function ProductDetailsPage() {
                         </div>
                     </motion.div>
                 </div>
-
-                {/* Reviews Section */}
-                <ProductReviews productId={product.id} />
-
-                {/* Related Products */}
-                <RelatedProducts productId={product.id} currentProductName={product.name} />
             </main>
 
             <Footer />

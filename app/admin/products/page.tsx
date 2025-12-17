@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, Upload } from 'lucide-react';
+import { Plus, Trash2, Upload, Edit } from 'lucide-react';
 import Image from 'next/image';
 import { Product, formatCurrency } from '../../data';
 
@@ -131,7 +131,7 @@ export default function AdminProductsPage() {
 
             <AnimatePresence>
                 {isFormOpen && (
-                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm overflow-hidden">
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-4">
                                 <input placeholder="Nome do Produto" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
@@ -196,8 +196,8 @@ export default function AdminProductsPage() {
             ) : (
                 <div className="space-y-4">
                     {products.map(product => (
-                        <div key={product.id} className={`bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-6 group shadow-sm hover:shadow-md transition-shadow ${!product.isAvailable ? 'opacity-60' : ''}`}>
-                            <div className="w-16 h-16 bg-slate-100 rounded overflow-hidden flex-shrink-0 relative">
+                        <div key={product.id} className={`bg-white border border-slate-200 rounded-xl p-5 flex items-center gap-6 group shadow-sm hover:shadow-md transition-all duration-200 hover:border-slate-300 ${!product.isAvailable ? 'opacity-60' : ''}`}>
+                            <div className="w-20 h-20 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0 relative border border-slate-200 group-hover:scale-105 transition-transform duration-200">
                                 <Image src={product.image} fill className="object-cover" alt={product.name} sizes="64px" />
                                 {!product.isAvailable && (
                                     <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -220,15 +220,15 @@ export default function AdminProductsPage() {
                                         </div>
                                     )}
                                 </div>
-                                <div className="font-mono text-[#6d28d9] font-bold">
+                                <div className="text-[#6d28d9] font-bold text-lg">
                                     {formatCurrency(product.price)}
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
-                                <button onClick={() => handleEdit(product)} className="p-2 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-full transition-colors cursor-pointer" title="Editar">
-                                    <Plus className="w-5 h-5 rotate-45" /> {/* Using Plus rotated as Edit icon alternative or import Edit/Pencil */}
+                                <button onClick={() => handleEdit(product)} className="p-2.5 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-lg transition-all duration-200 cursor-pointer hover:scale-110" title="Editar">
+                                    <Edit className="w-5 h-5" />
                                 </button>
-                                <button onClick={() => handleDelete(product.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors cursor-pointer" title="Excluir">
+                                <button onClick={() => handleDelete(product.id)} className="p-2.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 cursor-pointer hover:scale-110" title="Excluir">
                                     <Trash2 className="w-5 h-5" />
                                 </button>
                             </div>

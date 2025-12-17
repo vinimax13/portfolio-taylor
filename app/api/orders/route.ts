@@ -1,18 +1,15 @@
 import { NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
 
 export async function GET(request: Request) {
     try {
         const { searchParams } = new URL(request.url);
         const status = searchParams.get('status');
         const search = searchParams.get('search');
-        const userId = searchParams.get('userId');
 
         const where: Record<string, any> = {};
-
-        if (userId) {
-            where.userId = userId;
-        }
 
         if (status && status !== 'All') {
             where.status = status;
@@ -45,11 +42,6 @@ export async function GET(request: Request) {
             },
             orderBy: { createdAt: 'desc' }
         });
-
-        // If userId is provided, return orders in a simpler format
-        if (userId) {
-            return NextResponse.json(orders);
-        }
 
         // Transform orders to include customer name and items count
         const transformedOrders = orders.map(order => ({

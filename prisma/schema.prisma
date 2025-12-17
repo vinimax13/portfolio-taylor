@@ -20,8 +20,6 @@ model User {
   refreshTokens RefreshToken[]
   resetToken       String?
   resetTokenExpiry DateTime?
-  reviews   Review[]
-  wishlists Wishlist[]
 }
 
 model RefreshToken {
@@ -68,8 +66,6 @@ model Product {
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
   orderItems  OrderItem[]
-  reviews     Review[]
-  wishlists   Wishlist[]
 }
 
 model Order {
@@ -126,40 +122,4 @@ model HeroSettings {
   forgotPasswordImage   String?  // Added for configurable forgot password screen
   resetPasswordImage    String?  // Added for configurable reset password screen
   updatedAt             DateTime @updatedAt
-}
-
-model Review {
-  id        String   @id @default(cuid())
-  productId String
-  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  rating    Int      // 1-5
-  comment   String?
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model Wishlist {
-  id        String   @id @default(cuid())
-  userId    String
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  productId String
-  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  
-  @@unique([userId, productId])
-}
-
-model Coupon {
-  id          String   @id @default(cuid())
-  code        String   @unique
-  discount    Float    // Porcentagem ou valor fixo
-  type        String   // PERCENTAGE ou FIXED
-  minPurchase Float?   // Valor mínimo de compra
-  maxUses     Int?     // Limite de usos
-  usedCount   Int      @default(0)
-  expiresAt   DateTime?
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
 }
