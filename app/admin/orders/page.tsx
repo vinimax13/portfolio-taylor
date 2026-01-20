@@ -59,13 +59,13 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
 
     const getStatusColor = (status: string) => {
         switch (status) {
-            case 'PENDING': return 'bg-orange-100 text-orange-700 border-orange-200';
-            case 'PAID': return 'bg-blue-100 text-blue-700 border-blue-200';
-            case 'PROCESSING': return 'bg-purple-100 text-purple-700 border-purple-200';
-            case 'SHIPPED': return 'bg-green-100 text-green-700 border-green-200';
-            case 'DELIVERED': return 'bg-emerald-100 text-emerald-700 border-emerald-200';
-            case 'CANCELLED': return 'bg-red-100 text-red-700 border-red-200';
-            default: return 'bg-slate-100 text-slate-700 border-slate-200';
+            case 'PENDING': return 'bg-orange-100 text-orange-700';
+            case 'PAID': return 'bg-blue-100 text-blue-700';
+            case 'PROCESSING': return 'bg-purple-100 text-purple-700';
+            case 'SHIPPED': return 'bg-green-100 text-green-700';
+            case 'DELIVERED': return 'bg-emerald-100 text-emerald-700';
+            case 'CANCELLED': return 'bg-red-100 text-red-700';
+            default: return 'bg-slate-100 text-slate-700';
         }
     };
 
@@ -87,7 +87,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                className="bg-white rounded-xl shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
+                className="bg-white rounded-lg shadow-xl w-full max-w-2xl overflow-hidden flex flex-col max-h-[90vh]"
             >
                 <div className="flex justify-between items-center p-6 border-b border-slate-200 shrink-0">
                     <div>
@@ -102,7 +102,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
                 <div className="p-6 overflow-y-auto">
                     {/* Status Badge */}
                     <div className="mb-4">
-                        <span className={`px-3 py-1.5 rounded-full text-xs uppercase font-bold tracking-wider border ${getStatusColor(order.status)}`}>
+                        <span className={`px-3 py-1.5 rounded text-xs uppercase font-bold tracking-wider ${getStatusColor(order.status)}`}>
                             {getStatusLabel(order.status)}
                         </span>
                     </div>
@@ -139,7 +139,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
                     <div className="space-y-4">
                         {order.itemsList && order.itemsList.length > 0 ? (
                             order.itemsList.map((item, index) => (
-                                <div key={index} className="flex gap-4 items-center bg-gradient-to-r from-slate-50 to-white p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-sm transition-all duration-200">
+                                <div key={index} className="flex gap-4 items-center bg-slate-50 p-3 rounded-lg border border-slate-200">
                                     <div className="w-16 h-16 bg-white rounded overflow-hidden flex-shrink-0 border border-slate-200 relative">
                                         <Image src={item.image} alt={item.name} fill className="object-cover" sizes="64px" />
                                     </div>
@@ -148,7 +148,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
                                         <p className="text-xs text-slate-500">Qtd: {item.quantity}</p>
                                     </div>
                                     <div className="text-right">
-                                        <p className="text-[#6d28d9] font-bold text-base">{formatCurrency(item.price * item.quantity)}</p>
+                                        <p className="font-mono text-[#6d28d9] font-medium">{formatCurrency(item.price * item.quantity)}</p>
                                     </div>
                                 </div>
                             ))
@@ -160,7 +160,7 @@ const AdminOrderDetails = ({ order, isOpen, onClose, onUpdateAddress }: {
                     <div className="mt-8 flex justify-end border-t border-slate-200 pt-4">
                         <div className="text-right">
                             <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">Total do Pedido</p>
-                            <p className="text-2xl text-[#6d28d9] font-bold">{formatCurrency(order.total)}</p>
+                            <p className="text-2xl font-mono text-[#6d28d9] font-bold">{formatCurrency(order.total)}</p>
                         </div>
                     </div>
                 </div>
@@ -284,7 +284,7 @@ export default function AdminOrdersPage() {
                     Nenhum pedido encontrado no banco de dados.
                 </div>
             ) : (
-                <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                <div className="bg-white rounded-lg border border-slate-200 overflow-hidden shadow-sm">
                     <table className="w-full text-left text-sm text-slate-600">
                         <thead className="bg-slate-50 text-xs uppercase tracking-widest font-bold text-slate-500 border-b border-slate-200">
                             <tr>
@@ -298,20 +298,20 @@ export default function AdminOrdersPage() {
                         </thead>
                         <tbody className="divide-y divide-slate-200">
                             {filteredOrders.map(order => (
-                                <tr key={order.id} className="hover:bg-slate-50 transition-colors duration-200 group">
-                                    <td className="p-4 font-bold text-slate-900">#{order.id.slice(-6).toUpperCase()}</td>
+                                <tr key={order.id} className="hover:bg-slate-50 transition-colors group">
+                                    <td className="p-4 font-mono text-slate-900">#{order.id.slice(-6).toUpperCase()}</td>
                                     <td className="p-4 font-bold text-slate-900">{order.customer}</td>
                                     <td className="p-4">{order.date}</td>
                                     <td className="p-4">
-                                        <span className={`px-2.5 py-1 rounded-full text-[10px] uppercase font-bold tracking-wider border ${getStatusColor(order.status)}`}>
+                                        <span className={`px-2 py-1 rounded text-[10px] uppercase font-bold tracking-wider ${getStatusColor(order.status)}`}>
                                             {getStatusLabel(order.status)}
                                         </span>
                                     </td>
-                                    <td className="p-4 text-right font-bold text-[#6d28d9] text-base">{formatCurrency(order.total)}</td>
+                                    <td className="p-4 text-right font-mono text-[#8b5cf6]">{formatCurrency(order.total)}</td>
                                     <td className="p-4 text-center">
                                         <button
                                             onClick={() => setSelectedOrder(order)}
-                                            className="p-2 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-lg transition-all duration-200 cursor-pointer hover:scale-110"
+                                            className="text-slate-400 hover:text-[#6d28d9] transition-colors cursor-pointer"
                                             title="Ver Detalhes"
                                         >
                                             <Search className="w-5 h-5" />

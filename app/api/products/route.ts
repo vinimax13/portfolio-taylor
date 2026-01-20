@@ -75,7 +75,7 @@ export async function POST(request: Request) {
                 price: parseFloat(price),
                 category,
                 subCategory: subCategory || '',
-                brand,
+                brand: brand || '',
                 image,
                 images: images || [],
                 sizes: sizes || [],

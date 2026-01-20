@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useContext } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -19,14 +19,11 @@ import {
     SidebarGroup,
     SidebarItem,
     SidebarFooter,
-    SidebarContext,
 } from "@/components/ui/sidebar";
 import { UserProfile } from "../UserProfile";
 
 export function AdminMenu() {
     const pathname = usePathname();
-    const sidebar = useContext(SidebarContext);
-    const isCollapsed = sidebar?.collapsed;
     const isActive = (path: string) => pathname === path;
 
     return (
@@ -68,16 +65,10 @@ export function AdminMenu() {
 
             <SidebarFooter className="border-t border-slate-200 bg-white p-4 group-data-[collapsible=icon]:p-2">
                 <UserProfile />
-                <div className="mt-4 pt-4 border-t border-slate-100">
-                    <Link 
-                        href="/nitro-repack" 
-                        className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#6d28d9] transition-all duration-200 rounded-lg px-3 py-2 hover:bg-slate-50 ${
-                            isCollapsed ? 'justify-center w-full px-2' : ''
-                        }`}
-                        title="Ir para Loja"
-                    >
-                        <Store className="w-4 h-4 shrink-0" />
-                        {!isCollapsed && <span>Ir para Loja</span>}
+                <div className="mt-4 pt-4 border-t border-slate-100 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center">
+                    <Link href="/nitro-repack" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 hover:text-[#6d28d9] transition-colors group-data-[collapsible=icon]:justify-center" title="Ir para Loja">
+                        <Store className="w-4 h-4" />
+                        <span className="group-data-[collapsible=icon]:hidden">Ir para Loja</span>
                     </Link>
                 </div>
             </SidebarFooter>

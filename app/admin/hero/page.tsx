@@ -110,7 +110,7 @@ export default function AdminHeroPage() {
             <h2 className="text-3xl font-black italic tracking-tighter text-slate-900">CONFIGURAÇÃO DA HERO</h2>
 
             {/* Textos */}
-            <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+            <div className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm space-y-4">
                 <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">Textos</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
@@ -253,7 +253,7 @@ export default function AdminHeroPage() {
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.95 }}
-                            className="bg-white rounded-xl shadow-xl w-full max-w-4xl max-h-[80vh] overflow-hidden"
+                            className="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[80vh] overflow-hidden"
                         >
                             <div className="p-6 border-b border-slate-200 flex justify-between items-center">
                                 <h3 className="font-bold text-slate-900 uppercase tracking-widest">Selecionar da Galeria</h3>

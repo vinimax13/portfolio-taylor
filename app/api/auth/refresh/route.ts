@@ -10,6 +10,7 @@ export async function POST() {
     try {
         const cookieStore = await cookies();
         const refreshToken = cookieStore.get('refresh_token')?.value;
+        const isDemoUser = cookieStore.get('demo_user')?.value === 'true';
 
         if (!refreshToken) {
             return NextResponse.json({ error: 'No refresh token provided' }, { status: 401 });
@@ -18,12 +19,39 @@ export async function POST() {
         // Verify token signature
         let decoded;
         try {
-            decoded = jwt.verify(refreshToken, REFRESH_SECRET) as { userId: string };
+            decoded = jwt.verify(refreshToken, REFRESH_SECRET) as { userId: string; isDemo?: boolean };
         } catch (e) {
             return NextResponse.json({ error: 'Invalid refresh token' }, { status: 401 });
         }
 
-        // Check DB for token
+        // Handle demo user refresh
+        if (decoded.isDemo || isDemoUser) {
+            const newAccessToken = jwt.sign(
+                { userId: 'demo-admin-id', email: 'taylor@nitro.com', name: 'Taylor Admin', role: 'ADMIN' },
+                JWT_SECRET,
+                { expiresIn: '15m' }
+            );
+
+            const newRefreshToken = jwt.sign(
+                { userId: 'demo-admin-id', isDemo: true },
+                REFRESH_SECRET,
+                { expiresIn: '30d' }
+            );
+
+            cookieStore.set('refresh_token', newRefreshToken, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'strict',
+                path: '/',
+                maxAge: 30 * 24 * 60 * 60
+            });
+
+            return NextResponse.json({
+                accessToken: newAccessToken
+            });
+        }
+
+        // Check DB for token (regular users)
         const storedToken = await prisma.refreshToken.findUnique({
             where: { token: refreshToken },
             include: { user: true }
@@ -43,7 +71,7 @@ export async function POST() {
 
         // Generate New Tokens
         const newAccessToken = jwt.sign(
-            { userId: storedToken.user.id, email: storedToken.user.email, role: storedToken.user.role },
+            { userId: storedToken.user.id, email: storedToken.user.email, name: storedToken.user.name, role: storedToken.user.role },
             JWT_SECRET,
             { expiresIn: '15m' }
         );

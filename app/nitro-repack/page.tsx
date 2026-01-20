@@ -2,13 +2,15 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Zap, X } from 'lucide-react';
+import { Search, Filter, Zap } from 'lucide-react';
 import Image from 'next/image';
 
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Product, formatCurrency } from '@/app/data';
 import { useRouter } from 'next/navigation';
+import { useCart } from '@/context/CartContext';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 const ShopSection = ({ products, onProductClick }: { products: Product[], onProductClick: (product: Product) => void }) => {
     const [filter, setFilter] = useState('Todos');
@@ -141,50 +143,8 @@ const ShopSection = ({ products, onProductClick }: { products: Product[], onProd
     );
 };
 
-const CartDrawer = ({ isOpen, onClose, cart, removeFromCart }: { isOpen: boolean, onClose: () => void, cart: Product[], removeFromCart: (index: number) => void }) => {
-    const total = cart.reduce((acc, item) => acc + item.price, 0);
-
-    return (
-        <AnimatePresence>
-            {isOpen && (
-                <>
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]" />
-                    <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'spring', damping: 25, stiffness: 200 }} className="fixed right-0 top-0 h-full w-full max-w-md bg-zinc-900 border-l border-zinc-800 z-[70] flex flex-col shadow-2xl">
-                        <div className="p-6 border-b border-zinc-800 flex justify-between items-center">
-                            <h2 className="text-xl font-black tracking-tighter italic">SEU CARRINHO</h2>
-                            <button onClick={onClose} className="cursor-pointer"><X className="w-6 h-6 hover:text-[#8b5cf6] transition-colors" /></button>
-                        </div>
-                        <div className="flex-1 overflow-y-auto p-6 space-y-6">
-                            {cart.length === 0 ? (
-                                <div className="text-center text-zinc-500 mt-10"><p>Seu carrinho está vazio.</p></div>
-                            ) : (
-                                cart.map((item, index) => (
-                                    <motion.div layout key={`${item.id}-${index}`} className="flex gap-4 bg-zinc-950/50 p-3 rounded-lg border border-zinc-800">
-                                        <div className="relative w-20 h-20 flex-shrink-0">
-                                            <Image src={item.image} alt={item.name} fill sizes="80px" className="object-cover rounded" />
-                                        </div>
-                                        <div className="flex-1 flex flex-col justify-between">
-                                            <div><h3 className="font-bold text-sm leading-tight">{item.name}</h3><p className="text-xs text-zinc-400 mt-1">{item.category}</p></div>
-                                            <div className="flex justify-between items-end"><span className="font-mono text-[#8b5cf6]">{formatCurrency(item.price)}</span><button onClick={() => removeFromCart(index)} className="text-xs text-zinc-500 hover:text-red-500 transition-colors underline cursor-pointer">Remover</button></div>
-                                        </div>
-                                    </motion.div>
-                                ))
-                            )}
-                        </div>
-                        <div className="p-6 border-t border-zinc-800 bg-zinc-950">
-                            <div className="flex justify-between items-center mb-4 text-xl font-bold"><span>TOTAL</span><span>{formatCurrency(total)}</span></div>
-                            <button className="w-full bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-bold py-4 rounded-none uppercase tracking-widest transition-all cursor-pointer">Finalizar Compra</button>
-                        </div>
-                    </motion.div>
-                </>
-            )}
-        </AnimatePresence>
-    );
-};
-
 export default function NitroRepackPage() {
-    const [isCartOpen, setIsCartOpen] = useState(false);
-    const [cart, setCart] = useState<Product[]>([]);
+    const { totalItems, setIsCartOpen } = useCart();
     const [products, setProducts] = useState<Product[]>([]);
     const router = useRouter();
 
@@ -205,28 +165,20 @@ export default function NitroRepackPage() {
         fetchProducts();
     }, []);
 
-
-
-    const removeFromCart = (index: number) => {
-        const newCart = [...cart];
-        newCart.splice(index, 1);
-        setCart(newCart);
-    };
-
     const handleProductClick = (product: Product) => {
         router.push(`/nitro-repack/product/${product.id}`);
     };
 
     return (
         <div className="min-h-screen bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white overflow-x-hidden">
-            <Navbar cartCount={cart.length} setIsCartOpen={setIsCartOpen} />
+            <Navbar cartCount={totalItems} setIsCartOpen={setIsCartOpen} />
 
             <main>
                 <ShopSection products={products} onProductClick={handleProductClick} />
             </main>
 
             <Footer />
-            <CartDrawer isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} cart={cart} removeFromCart={removeFromCart} />
+            <CartDrawer />
         </div>
     );
 }

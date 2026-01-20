@@ -24,7 +24,13 @@ api.interceptors.response.use(
             try {
                 // Call refresh token endpoint
                 // The cookie is sent automatically by the browser
-                await axios.post('/api/auth/refresh');
+                const { data } = await axios.post('/api/auth/refresh');
+
+                // Save the new access token
+                if (data.accessToken) {
+                    api.defaults.headers.common['Authorization'] = `Bearer ${data.accessToken}`;
+                    originalRequest.headers['Authorization'] = `Bearer ${data.accessToken}`;
+                }
 
                 // Retry original request
                 return api(originalRequest);

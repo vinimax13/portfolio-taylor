@@ -123,3 +123,13 @@ model HeroSettings {
   resetPasswordImage    String?  // Added for configurable reset password screen
   updatedAt             DateTime @updatedAt
 }
+
+model Expense {
+  id        String   @id @default(cuid())
+  name      String
+  amount    Float
+  category  String
+  date      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

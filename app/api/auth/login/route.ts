@@ -23,13 +23,37 @@ export async function POST(request: Request) {
 
         // Fallback for demo if DB is empty or unreachable for specific user
         if (!user && email === 'taylor@nitro.com' && password === 'admin123') {
-            // For demo user without DB, we can't really use refresh tokens properly
-            // So we'll just return a mock access token
+            // For demo user, create a proper session with refresh token
             const accessToken = jwt.sign(
-                { userId: 'demo-admin-id', email: 'taylor@nitro.com', role: 'ADMIN' },
+                { userId: 'demo-admin-id', email: 'taylor@nitro.com', name: 'Taylor Admin', role: 'ADMIN' },
                 JWT_SECRET,
                 { expiresIn: '15m' }
             );
+
+            const refreshToken = jwt.sign(
+                { userId: 'demo-admin-id', isDemo: true },
+                REFRESH_SECRET,
+                { expiresIn: '30d' }
+            );
+
+            // Set HttpOnly Cookie for demo user too
+            const cookieStore = await cookies();
+            cookieStore.set('refresh_token', refreshToken, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'strict',
+                path: '/',
+                maxAge: 30 * 24 * 60 * 60 // 30 days
+            });
+
+            // Store a flag in cookie to identify demo user on refresh
+            cookieStore.set('demo_user', 'true', {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'strict',
+                path: '/',
+                maxAge: 30 * 24 * 60 * 60
+            });
 
             return NextResponse.json({
                 accessToken,

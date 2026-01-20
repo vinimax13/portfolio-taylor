@@ -3,18 +3,18 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ShoppingBag, Star, Truck, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Star, Truck, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { toast } from 'sonner';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { Product, formatCurrency } from '@/app/data';
 import { useCart } from '@/context/CartContext';
-import { useRouter } from 'next/navigation';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 export default function ProductDetailsPage() {
     const params = useParams();
     const router = useRouter();
-    const { addItem } = useCart();
+    const { addItem, totalItems, setIsCartOpen } = useCart();
     const id = Array.isArray(params.id) ? params.id[0] : params.id;
     const [product, setProduct] = useState<Product | null>(null);
     const [isLoading, setIsLoading] = useState(true);
@@ -22,7 +22,7 @@ export default function ProductDetailsPage() {
     const [selectedSize, setSelectedSize] = useState<string>('');
     const [selectedColor, setSelectedColor] = useState<string>('');
     const [quantity, setQuantity] = useState(1);
-    const [isCartOpen, setIsCartOpen] = useState(false);
+    const [selectedImageIndex, setSelectedImageIndex] = useState(0);
 
     useEffect(() => {
         const fetchProduct = async () => {
@@ -77,7 +77,11 @@ export default function ProductDetailsPage() {
             size: selectedSize || undefined,
             color: selectedColor || undefined,
         });
+        toast.success(`${product.name} adicionado ao carrinho!`);
     };
+
+    // Combine main image with additional images for gallery
+    const allImages = product ? [product.image, ...(product.images || [])] : [];
 
     if (isLoading) return <div className="min-h-screen bg-black text-white flex items-center justify-center">Carregando...</div>;
     if (!product) return <div className="min-h-screen bg-black text-white flex items-center justify-center">Produto não encontrado</div>;
@@ -88,7 +92,7 @@ export default function ProductDetailsPage() {
 
     return (
         <div className="min-h-screen bg-black text-white font-sans selection:bg-[#6d28d9] selection:text-white">
-            <Navbar cartCount={0} setIsCartOpen={setIsCartOpen} />
+            <Navbar cartCount={totalItems} setIsCartOpen={setIsCartOpen} />
 
             <main className="pt-32 pb-20 container mx-auto px-6">
                 <button
@@ -100,20 +104,68 @@ export default function ProductDetailsPage() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
                     {/* Image Section */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="relative aspect-[3/4] lg:aspect-square bg-zinc-900 rounded-lg overflow-hidden border border-zinc-800"
-                    >
-                        <img
-                            src={product.image}
-                            alt={product.name}
-                            className="w-full h-full object-cover"
-                        />
-                        <div className="absolute top-4 left-4 bg-black/80 backdrop-blur px-3 py-1 rounded text-xs font-bold uppercase tracking-widest text-white">
-                            {product.category}
-                        </div>
-                    </motion.div>
+                    <div className="space-y-4">
+                        {/* Main Image */}
+                        <motion.div
+                            initial={{ opacity: 0, x: -50 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            className="relative aspect-[3/4] lg:aspect-square bg-zinc-900 rounded-lg overflow-hidden border border-zinc-800"
+                        >
+                            <img
+                                src={allImages[selectedImageIndex] || product.image}
+                                alt={product.name}
+                                className="w-full h-full object-cover"
+                            />
+                            <div className="absolute top-4 left-4 bg-black/80 backdrop-blur px-3 py-1 rounded text-xs font-bold uppercase tracking-widest text-white">
+                                {product.category}
+                            </div>
+                            {/* Navigation arrows */}
+                            {allImages.length > 1 && (
+                                <>
+                                    <button
+                                        onClick={() => setSelectedImageIndex(prev => prev === 0 ? allImages.length - 1 : prev - 1)}
+                                        className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-colors"
+                                    >
+                                        <ChevronLeft className="w-5 h-5" />
+                                    </button>
+                                    <button
+                                        onClick={() => setSelectedImageIndex(prev => prev === allImages.length - 1 ? 0 : prev + 1)}
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 hover:bg-black/80 text-white p-2 rounded-full transition-colors"
+                                    >
+                                        <ChevronRight className="w-5 h-5" />
+                                    </button>
+                                </>
+                            )}
+                            {/* Image counter */}
+                            {allImages.length > 1 && (
+                                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-black/60 px-3 py-1 rounded-full text-xs text-white">
+                                    {selectedImageIndex + 1} / {allImages.length}
+                                </div>
+                            )}
+                        </motion.div>
+
+                        {/* Thumbnails */}
+                        {allImages.length > 1 && (
+                            <div className="flex gap-2 overflow-x-auto pb-2">
+                                {allImages.map((img, index) => (
+                                    <button
+                                        key={index}
+                                        onClick={() => setSelectedImageIndex(index)}
+                                        className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-all ${selectedImageIndex === index
+                                            ? 'border-[#6d28d9] ring-2 ring-[#6d28d9]/50'
+                                            : 'border-zinc-800 hover:border-zinc-600'
+                                            }`}
+                                    >
+                                        <img
+                                            src={img}
+                                            alt={`${product.name} - Imagem ${index + 1}`}
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
 
                     {/* Details Section */}
                     <motion.div
@@ -184,17 +236,17 @@ export default function ProductDetailsPage() {
                             <div className="flex items-center border border-zinc-800 bg-zinc-900/50">
                                 <button
                                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                                    className="px-4 py-4 text-zinc-400 hover:text-white transition-colors"
+                                    className="px-4 py-4 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                                 >-</button>
                                 <span className="w-12 text-center font-mono">{quantity}</span>
                                 <button
                                     onClick={() => setQuantity(quantity + 1)}
-                                    className="px-4 py-4 text-zinc-400 hover:text-white transition-colors"
+                                    className="px-4 py-4 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                                 >+</button>
                             </div>
                             <button
                                 onClick={handleAddToCart}
-                                className="flex-1 bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black uppercase tracking-widest py-4 text-sm transition-all hover:scale-[1.02] flex items-center justify-center gap-2"
+                                className="flex-1 bg-[#6d28d9] hover:bg-[#5b21b6] text-white font-black uppercase tracking-widest py-4 text-sm transition-all hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer"
                             >
                                 <ShoppingBag className="w-4 h-4" /> Adicionar ao Carrinho
                             </button>
@@ -216,6 +268,7 @@ export default function ProductDetailsPage() {
             </main>
 
             <Footer />
+            <CartDrawer />
         </div>
     );
 }

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Plus, Trash2, Upload, Edit } from 'lucide-react';
+import { Plus, Trash2, Upload, X, Pencil, ChevronLeft, ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { Product, formatCurrency } from '../../data';
 
@@ -20,7 +20,9 @@ export default function AdminProductsPage() {
         price: '',
         category: 'Roupas',
         subCategory: '',
+        brand: '',
         image: '',
+        images: [] as string[],
         isAvailable: true,
         sizes: [] as string[]
     });
@@ -43,15 +45,61 @@ export default function AdminProductsPage() {
         fetchProducts();
     }, []);
 
-    const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleMainImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
             const reader = new FileReader();
             reader.onloadend = () => {
-                setFormData({ ...formData, image: reader.result as string });
+                setFormData(prev => ({ ...prev, image: reader.result as string }));
             };
             reader.readAsDataURL(file);
         }
+    };
+
+    const handleAdditionalImagesUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const files = e.target.files;
+        if (files && files.length > 0) {
+            Array.from(files).forEach(file => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    setFormData(prev => ({
+                        ...prev,
+                        images: [...prev.images, reader.result as string]
+                    }));
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+    };
+
+    const removeMainImage = () => {
+        setFormData(prev => ({ ...prev, image: '' }));
+    };
+
+    const removeAdditionalImage = (index: number) => {
+        setFormData(prev => ({
+            ...prev,
+            images: prev.images.filter((_, i) => i !== index)
+        }));
+    };
+
+    const moveImage = (index: number, direction: 'left' | 'right') => {
+        setFormData(prev => {
+            const newImages = [...prev.images];
+            const newIndex = direction === 'left' ? index - 1 : index + 1;
+            if (newIndex < 0 || newIndex >= newImages.length) return prev;
+            [newImages[index], newImages[newIndex]] = [newImages[newIndex], newImages[index]];
+            return { ...prev, images: newImages };
+        });
+    };
+
+    const promoteToMainImage = (index: number) => {
+        setFormData(prev => {
+            const newMainImage = prev.images[index];
+            const newImages = [...prev.images];
+            newImages[index] = prev.image; // Move current main to that position
+            return { ...prev, image: newMainImage, images: newImages.filter(img => img) };
+        });
     };
 
     const toggleSize = (size: string) => {
@@ -80,7 +128,7 @@ export default function AdminProductsPage() {
                 fetchProducts();
                 setIsFormOpen(false);
                 setEditingProduct(null);
-                setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', image: '', isAvailable: true, sizes: [] });
+                setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', brand: '', image: '', images: [], isAvailable: true, sizes: [] });
             }
         } catch (error) {
             console.error("Failed to save product", error);
@@ -94,7 +142,9 @@ export default function AdminProductsPage() {
             price: product.price.toString(),
             category: product.category,
             subCategory: product.subCategory || '',
+            brand: product.brand || '',
             image: product.image,
+            images: product.images || [],
             isAvailable: product.isAvailable ?? true,
             sizes: product.sizes || []
         });
@@ -120,7 +170,7 @@ export default function AdminProductsPage() {
                 <button
                     onClick={() => {
                         setEditingProduct(null);
-                        setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', image: '', isAvailable: true, sizes: [] });
+                        setFormData({ name: '', price: '', category: 'Roupas', subCategory: '', brand: '', image: '', images: [], isAvailable: true, sizes: [] });
                         setIsFormOpen(!isFormOpen);
                     }}
                     className="bg-[#6d28d9] hover:bg-[#5b21b6] text-white px-4 py-2 rounded flex items-center gap-2 font-bold uppercase tracking-widest text-xs shadow-sm cursor-pointer"
@@ -131,7 +181,7 @@ export default function AdminProductsPage() {
 
             <AnimatePresence>
                 {isFormOpen && (
-                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                    <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="bg-white p-6 rounded-lg border border-slate-200 shadow-sm overflow-hidden">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-4">
                                 <input placeholder="Nome do Produto" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })} />
@@ -142,6 +192,7 @@ export default function AdminProductsPage() {
                                     </select>
                                 </div>
                                 <input placeholder="Sub-categoria (ex: Hoodies)" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.subCategory} onChange={e => setFormData({ ...formData, subCategory: e.target.value })} />
+                                <input placeholder="Marca (ex: Nike, Adidas)" className="w-full bg-slate-50 p-3 rounded border border-slate-200 text-slate-900 focus:ring-2 focus:ring-[#6d28d9]/20 outline-none" value={formData.brand} onChange={e => setFormData({ ...formData, brand: e.target.value })} />
 
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-slate-700">Tamanhos Disponíveis</label>
@@ -172,16 +223,95 @@ export default function AdminProductsPage() {
                                     <label htmlFor="isAvailable" className="text-sm font-medium text-slate-700">Disponível na Loja</label>
                                 </div>
                             </div>
-                            <div className="flex flex-col items-center justify-center border-2 border-dashed border-slate-300 rounded-lg p-6 hover:border-[#6d28d9] transition-colors relative bg-slate-50">
-                                {formData.image ? (
-                                    <div className="relative h-32 w-full">
-                                        <Image src={formData.image} alt="Preview" fill className="object-cover rounded" sizes="200px" />
+                            <div className="space-y-4">
+                                {/* Imagem Principal */}
+                                <div>
+                                    <label className="text-sm font-medium text-slate-700 mb-2 block">Imagem Principal *</label>
+                                    <div className="border-2 border-dashed border-slate-300 rounded-lg p-4 hover:border-[#6d28d9] transition-colors bg-slate-50">
+                                        {formData.image ? (
+                                            <div className="relative">
+                                                <div className="relative w-full aspect-square max-w-[200px] mx-auto rounded-lg overflow-hidden">
+                                                    <Image src={formData.image} alt="Preview" fill className="object-cover" sizes="200px" />
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onClick={removeMainImage}
+                                                    className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors cursor-pointer"
+                                                >
+                                                    <X className="w-4 h-4" />
+                                                </button>
+                                            </div>
+                                        ) : (
+                                            <label className="flex flex-col items-center justify-center py-8 cursor-pointer">
+                                                <Upload className="w-10 h-10 text-slate-400 mb-2" />
+                                                <p className="text-slate-500 text-xs uppercase tracking-widest">Clique para enviar</p>
+                                                <input type="file" accept="image/*" className="hidden" onChange={handleMainImageUpload} />
+                                            </label>
+                                        )}
                                     </div>
-                                ) : (
-                                    <Upload className="w-8 h-8 text-slate-400 mb-2" />
-                                )}
-                                <p className="text-slate-500 text-xs uppercase tracking-widest">Upload Imagem</p>
-                                <input type="file" className="absolute inset-0 opacity-0 cursor-pointer" onChange={handleImageUpload} />
+                                </div>
+
+                                {/* Imagens Adicionais */}
+                                <div>
+                                    <label className="text-sm font-medium text-slate-700 mb-2 block">Imagens Adicionais</label>
+                                    <div className="border-2 border-dashed border-slate-300 rounded-lg p-4 hover:border-[#6d28d9] transition-colors bg-slate-50">
+                                        {formData.images.length > 0 && (
+                                            <div className="grid grid-cols-3 gap-2 mb-4">
+                                                {formData.images.map((img, index) => (
+                                                    <div key={index} className="relative aspect-square rounded-lg overflow-hidden group border-2 border-transparent hover:border-[#6d28d9] transition-all">
+                                                        <Image src={img} alt={`Imagem ${index + 1}`} fill className="object-cover" sizes="100px" />
+                                                        {/* Position badge */}
+                                                        <div className="absolute top-1 left-1 bg-black/70 text-white text-[10px] font-bold px-1.5 py-0.5 rounded">
+                                                            {index + 1}
+                                                        </div>
+                                                        {/* Remove button */}
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => removeAdditionalImage(index)}
+                                                            className="absolute top-1 right-1 bg-red-500 text-white rounded-full p-1 hover:bg-red-600 transition-colors opacity-0 group-hover:opacity-100 cursor-pointer"
+                                                        >
+                                                            <X className="w-3 h-3" />
+                                                        </button>
+                                                        {/* Reorder buttons */}
+                                                        <div className="absolute bottom-1 left-1 right-1 flex justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => moveImage(index, 'left')}
+                                                                disabled={index === 0}
+                                                                className="bg-black/70 text-white rounded p-1 hover:bg-black disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                                                title="Mover para esquerda"
+                                                            >
+                                                                <ChevronLeft className="w-3 h-3" />
+                                                            </button>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => promoteToMainImage(index)}
+                                                                className="bg-[#6d28d9] text-white rounded px-2 py-1 text-[10px] font-bold hover:bg-[#5b21b6] cursor-pointer"
+                                                                title="Tornar imagem principal"
+                                                            >
+                                                                PRINCIPAL
+                                                            </button>
+                                                            <button
+                                                                type="button"
+                                                                onClick={() => moveImage(index, 'right')}
+                                                                disabled={index === formData.images.length - 1}
+                                                                className="bg-black/70 text-white rounded p-1 hover:bg-black disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                                                                title="Mover para direita"
+                                                            >
+                                                                <ChevronRight className="w-3 h-3" />
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                        <label className="flex flex-col items-center justify-center py-4 cursor-pointer border border-dashed border-slate-300 rounded-lg hover:border-[#6d28d9] transition-colors">
+                                            <Plus className="w-6 h-6 text-slate-400 mb-1" />
+                                            <p className="text-slate-500 text-xs uppercase tracking-widest">Adicionar mais fotos</p>
+                                            <input type="file" accept="image/*" multiple className="hidden" onChange={handleAdditionalImagesUpload} />
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <button onClick={handleSubmit} className="w-full mt-6 bg-slate-900 text-white py-3 font-bold uppercase tracking-widest hover:bg-slate-800 rounded shadow-sm cursor-pointer">
@@ -196,8 +326,8 @@ export default function AdminProductsPage() {
             ) : (
                 <div className="space-y-4">
                     {products.map(product => (
-                        <div key={product.id} className={`bg-white border border-slate-200 rounded-xl p-5 flex items-center gap-6 group shadow-sm hover:shadow-md transition-all duration-200 hover:border-slate-300 ${!product.isAvailable ? 'opacity-60' : ''}`}>
-                            <div className="w-20 h-20 bg-slate-100 rounded-lg overflow-hidden flex-shrink-0 relative border border-slate-200 group-hover:scale-105 transition-transform duration-200">
+                        <div key={product.id} className={`bg-white border border-slate-200 rounded-lg p-4 flex items-center gap-6 group shadow-sm hover:shadow-md transition-shadow ${!product.isAvailable ? 'opacity-60' : ''}`}>
+                            <div className="w-16 h-16 bg-slate-100 rounded overflow-hidden flex-shrink-0 relative">
                                 <Image src={product.image} fill className="object-cover" alt={product.name} sizes="64px" />
                                 {!product.isAvailable && (
                                     <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
@@ -220,15 +350,15 @@ export default function AdminProductsPage() {
                                         </div>
                                     )}
                                 </div>
-                                <div className="text-[#6d28d9] font-bold text-lg">
+                                <div className="font-mono text-[#6d28d9] font-bold">
                                     {formatCurrency(product.price)}
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
-                                <button onClick={() => handleEdit(product)} className="p-2.5 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-lg transition-all duration-200 cursor-pointer hover:scale-110" title="Editar">
-                                    <Edit className="w-5 h-5" />
+                                <button onClick={() => handleEdit(product)} className="p-2 text-slate-400 hover:text-[#6d28d9] hover:bg-purple-50 rounded-full transition-colors cursor-pointer" title="Editar">
+                                    <Pencil className="w-5 h-5" />
                                 </button>
-                                <button onClick={() => handleDelete(product.id)} className="p-2.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-200 cursor-pointer hover:scale-110" title="Excluir">
+                                <button onClick={() => handleDelete(product.id)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-colors cursor-pointer" title="Excluir">
                                     <Trash2 className="w-5 h-5" />
                                 </button>
                             </div>
