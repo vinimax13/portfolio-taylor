@@ -1,8 +1,8 @@
-
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/prisma'; // Shared instance
+import { revalidatePath } from 'next/cache'; // Fallback
+// import { revalidateTag } from 'next/cache';
+import { uploadToCloudinary } from '@/lib/cloudinary';
 
 export async function GET() {
     try {
@@ -14,10 +14,6 @@ export async function GET() {
         return NextResponse.json({ error: 'Error fetching images' }, { status: 500 });
     }
 }
-
-import { uploadToCloudinary } from '@/lib/cloudinary';
-
-// ...
 
 export async function POST(request: Request) {
     try {
@@ -45,6 +41,9 @@ export async function POST(request: Request) {
                 description: description || '',
             }
         });
+
+        // revalidateTag('gallery'); 
+        revalidatePath('/admin/gallery'); // Ensure the page updates
 
         return NextResponse.json(image);
     } catch (error) {
